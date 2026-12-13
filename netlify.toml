@@ -1,0 +1,5 @@
+[build]
+  # Install dependencies from the lockfile before building, so `tsc` and `vite`
+  # are always available even when the build environment skips the install step.
+  command = "npm ci --no-audit --no-fund && npm run build"
+  publish = "dist"
