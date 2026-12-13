@@ -1,65 +1,89 @@
 import { useEffect, useRef, useState } from "react";
-import { Blessings } from "./components/Blessings";
-import { Events } from "./components/Events";
-import { Gallery } from "./components/Gallery";
-import { Hero } from "./components/Hero";
-import { OpeningCard } from "./components/OpeningCard";
-import { Petals } from "./components/motifs";
-import { Rsvp } from "./components/Rsvp";
-import { ScratchNote } from "./components/ScratchNote";
-import { SiteNav } from "./components/SiteNav";
-import { Story } from "./components/Story";
-import { hasOpenedInvitation } from "./invitationSession";
-
-type Phase = "sealed" | "opening" | "open";
+import { weddingAudio } from "./audio";
+import { ClosingSection } from "./components/ClosingSection";
+import { DressCodeSection } from "./components/DressCodeSection";
+import { HeroBooth } from "./components/HeroBooth";
+import { LocationSection } from "./components/LocationSection";
+import { OpeningGate } from "./components/OpeningGate";
+import { RsvpSection } from "./components/RsvpSection";
+import { SaveTheDate } from "./components/SaveTheDate";
+import { ScheduleSection } from "./components/ScheduleSection";
+import { SiteHeader } from "./components/SiteHeader";
+import { WelcomeLetter } from "./components/WelcomeLetter";
+import { type Lang } from "./content";
+import { hasOpenedInvitation, rememberOpened } from "./invitationSession";
 
 export default function App() {
-  const [phase, setPhase] = useState<Phase>(() =>
-    hasOpenedInvitation() ? "open" : "sealed",
-  );
+  const [opened, setOpened] = useState(() => hasOpenedInvitation());
+  const [gateMounted, setGateMounted] = useState(() => !hasOpenedInvitation());
+  const [stripDispensed, setStripDispensed] = useState(() => hasOpenedInvitation());
+  const [lang, setLang] = useState<Lang>("en");
+  const [musicPlaying, setMusicPlaying] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const openedByGuest = useRef(false);
 
   useEffect(() => {
-    document.body.classList.toggle("is-locked", phase !== "open");
+    document.body.classList.toggle("is-locked", !opened);
     return () => document.body.classList.remove("is-locked");
-  }, [phase]);
+  }, [opened]);
 
   useEffect(() => {
-    if (phase !== "open" || !openedByGuest.current) return;
-    openedByGuest.current = false;
-    headingRef.current?.focus({ preventScroll: true });
-  }, [phase]);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
-  function finishOpening() {
-    setPhase("open");
+  useEffect(() => {
+    return () => {
+      weddingAudio.stopAmbient();
+    };
+  }, []);
+
+  function handleOpenGate() {
+    rememberOpened();
+    window.scrollTo(0, 0);
+    setOpened(true);
+    weddingAudio.playOpenChime();
+    weddingAudio.startAmbient();
+    setMusicPlaying(true);
+
+    window.setTimeout(() => {
+      setStripDispensed(true);
+      headingRef.current?.focus({ preventScroll: true });
+    }, 180);
+
+    window.setTimeout(() => {
+      setGateMounted(false);
+    }, 780);
+  }
+
+  function handleToggleMusic() {
+    const active = weddingAudio.toggleAmbient();
+    setMusicPlaying(active);
   }
 
   return (
     <>
-      {phase !== "open" && (
-        <OpeningCard
-          onStart={() => {
-            openedByGuest.current = true;
-            window.scrollTo(0, 0);
-            setPhase("opening");
-          }}
-          onDone={finishOpening}
+      {gateMounted ? <OpeningGate lang={lang} onOpen={handleOpenGate} /> : null}
+
+      <SiteHeader
+        lang={lang}
+        onToggleLang={() => setLang((prev) => (prev === "en" ? "hi" : "en"))}
+        musicPlaying={musicPlaying}
+        onToggleMusic={handleToggleMusic}
+      />
+
+      <main inert={!opened}>
+        <HeroBooth
+          lang={lang}
+          dispensed={stripDispensed}
+          headingRef={headingRef}
         />
-      )}
-      <div className={`site site--${phase}`} inert={phase !== "open"}>
-        <Petals />
-        <SiteNav />
-        <main>
-          <Hero headingRef={headingRef} />
-          <ScratchNote />
-          <Story />
-          <Events />
-          <Gallery />
-          <Blessings />
-          <Rsvp />
-        </main>
-      </div>
+        <WelcomeLetter lang={lang} />
+        <SaveTheDate lang={lang} />
+        <ScheduleSection lang={lang} />
+        <LocationSection lang={lang} />
+        <DressCodeSection lang={lang} />
+        <RsvpSection lang={lang} />
+        <ClosingSection lang={lang} />
+      </main>
     </>
   );
 }

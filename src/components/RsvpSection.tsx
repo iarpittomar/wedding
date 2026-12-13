@@ -1,0 +1,224 @@
+import { useState, type FormEvent } from "react";
+import { content, type Lang, type Side } from "../content";
+import { loadRsvp, saveRsvp, type SavedRsvp } from "../guestStore";
+import { CornerRosettes, RsvpMedallion } from "./ornaments";
+
+type RsvpErrors = {
+  name?: string;
+  attending?: string;
+};
+
+export function RsvpSection({ lang }: { lang: Lang }) {
+  const [saved, setSaved] = useState<SavedRsvp | null>(() => loadRsvp());
+  const [editing, setEditing] = useState(() => loadRsvp() === null);
+  const [name, setName] = useState("");
+  const [attending, setAttending] = useState<"yes" | "no" | "">("");
+  const [side, setSide] = useState<Side>("bride");
+  const [guests, setGuests] = useState("1");
+  const [note, setNote] = useState("");
+  const [errors, setErrors] = useState<RsvpErrors>({});
+
+  function startEdit(reply: SavedRsvp) {
+    setName(reply.name);
+    setAttending(reply.attending ? "yes" : "no");
+    setSide(reply.side ?? "bride");
+    setGuests(String(Math.max(1, reply.guests)));
+    setNote(reply.note);
+    setErrors({});
+    setEditing(true);
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = name.trim();
+    const nextErrors: RsvpErrors = {};
+    if (!trimmed) {
+      nextErrors.name =
+        lang === "en" ? "Please enter your name." : "कृपया अपना नाम लिखें।";
+    }
+    if (attending !== "yes" && attending !== "no") {
+      nextErrors.attending =
+        lang === "en" ? "Please choose an option." : "कृपया एक विकल्प चुनें।";
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    const isYes = attending === "yes";
+    const parsedGuests = Math.min(10, Math.max(1, Number(guests) || 1));
+    const reply: SavedRsvp = {
+      name: trimmed,
+      attending: isYes,
+      side: isYes ? side : undefined,
+      guests: isYes ? parsedGuests : 0,
+      note: note.trim(),
+    };
+    saveRsvp(reply);
+    setSaved(reply);
+    setEditing(false);
+  }
+
+  return (
+    <section id="rsvp" className="screen screen--maroon rsvp">
+      <CornerRosettes tone="light" />
+      <div className="stage">
+        <h2 className="heading-serif">{content.rsvp.title[lang]}</h2>
+        <p className="rsvp__lead">{content.rsvp.lead[lang]}</p>
+
+        <div className="rsvp-card">
+          <RsvpMedallion position="top" />
+
+          {saved && !editing ? (
+            <div className="rsvp-confirm" role="status">
+              <h3 className="rsvp-confirm__title">
+                {content.rsvp.confirmedTitle[lang]}
+              </h3>
+              <p className="rsvp-confirm__copy">
+                {(saved.attending
+                  ? content.rsvp.confirmedYes[lang]
+                  : content.rsvp.confirmedNo[lang]
+                ).replace("{name}", saved.name)}
+              </p>
+              {saved.attending ? (
+                <p className="rsvp-confirm__copy">
+                  {saved.guests} {saved.guests === 1 ? "guest" : "guests"} ·{" "}
+                  {content.rsvp.sides.find((s) => s.id === saved.side)?.label[lang]}
+                </p>
+              ) : null}
+              {saved.note ? (
+                <p className="rsvp-confirm__copy">“{saved.note}”</p>
+              ) : null}
+              <button
+                type="button"
+                className="btn btn--maroon"
+                onClick={() => startEdit(saved)}
+              >
+                {content.rsvp.editReply[lang]}
+              </button>
+            </div>
+          ) : (
+            <form className="rsvp-form" onSubmit={handleSubmit} noValidate>
+              <div className="field">
+                <label htmlFor="rsvp-name">{content.rsvp.nameLabel[lang]}</label>
+                <input
+                  id="rsvp-name"
+                  type="text"
+                  className="pill-input"
+                  value={name}
+                  placeholder={content.rsvp.namePlaceholder[lang]}
+                  maxLength={80}
+                  autoComplete="name"
+                  onChange={(e) => setName(e.target.value)}
+                />
+                {errors.name ? <p className="field__error">{errors.name}</p> : null}
+              </div>
+
+              <fieldset className="field">
+                <legend>{content.rsvp.attendingLabel[lang]}</legend>
+                <div className="radio-pills">
+                  <label
+                    className={
+                      attending === "yes" ? "radio-pill is-selected" : "radio-pill"
+                    }
+                  >
+                    <input
+                      type="radio"
+                      name="attending"
+                      value="yes"
+                      checked={attending === "yes"}
+                      onChange={() => setAttending("yes")}
+                    />
+                    <span>{content.rsvp.yesLabel[lang]}</span>
+                  </label>
+
+                  <label
+                    className={
+                      attending === "no" ? "radio-pill is-selected" : "radio-pill"
+                    }
+                  >
+                    <input
+                      type="radio"
+                      name="attending"
+                      value="no"
+                      checked={attending === "no"}
+                      onChange={() => setAttending("no")}
+                    />
+                    <span>{content.rsvp.noLabel[lang]}</span>
+                  </label>
+                </div>
+                {errors.attending ? (
+                  <p className="field__error">{errors.attending}</p>
+                ) : null}
+              </fieldset>
+
+              {attending === "yes" ? (
+                <>
+                  <fieldset className="field">
+                    <legend>{content.rsvp.sideLabel[lang]}</legend>
+                    <div className="radio-pills">
+                      {content.rsvp.sides.map((option) => (
+                        <label
+                          key={option.id}
+                          className={
+                            side === option.id
+                              ? "radio-pill is-selected"
+                              : "radio-pill"
+                          }
+                        >
+                          <input
+                            type="radio"
+                            name="side"
+                            value={option.id}
+                            checked={side === option.id}
+                            onChange={() => setSide(option.id)}
+                          />
+                          <span>{option.label[lang]}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  <div className="field">
+                    <label htmlFor="rsvp-guests">
+                      {content.rsvp.guestsLabel[lang]}
+                    </label>
+                    <select
+                      id="rsvp-guests"
+                      className="pill-input"
+                      value={guests}
+                      onChange={(e) => setGuests(e.target.value)}
+                    >
+                      {[1, 2, 3, 4, 5, 6].map((n) => (
+                        <option key={n} value={String(n)}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </>
+              ) : null}
+
+              <div className="field">
+                <label htmlFor="rsvp-note">{content.rsvp.messageLabel[lang]}</label>
+                <textarea
+                  id="rsvp-note"
+                  className="box-textarea"
+                  rows={3}
+                  value={note}
+                  maxLength={320}
+                  placeholder={content.rsvp.messagePlaceholder[lang]}
+                  onChange={(e) => setNote(e.target.value)}
+                />
+              </div>
+
+              <button type="submit" className="btn btn--maroon btn--full">
+                {content.rsvp.submit[lang]}
+              </button>
+            </form>
+          )}
+
+          <RsvpMedallion position="bottom" />
+        </div>
+      </div>
+    </section>
+  );
+}
