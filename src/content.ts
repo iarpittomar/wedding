@@ -104,11 +104,24 @@ export const content = {
   },
 
   gate: {
-    blessing: "शुभ विवाह",
-    prompt: {
-      en: "Untie the bow to open the invitation",
-      hi: "निमंत्रण खोलने के लिए रिबन खोलें",
+    blessing: "॥ श्री गणेशाय नमः ॥",
+    tapToReveal: {
+      en: "Tap to Reveal",
+      hi: "खोलने के लिए स्पर्श करें",
     },
+    prompt: {
+      en: "Tap the Ganesh mohar to reveal the invitation",
+      hi: "निमंत्रण खोलने के लिए गणेश मोहर स्पर्श करें",
+    },
+    inviteLine1: {
+      en: "The Jaiswal and Tomar family",
+      hi: "जायसवाल एवं तोमर परिवार",
+    },
+    inviteLine2: {
+      en: "invite you to celebrate the wedding of",
+      hi: "आपको सस्नेह आमंत्रित करते हैं शुभ विवाह में",
+    },
+    cardDate: "14 · 02 · 2027",
   },
 
   hero: {
@@ -243,6 +256,29 @@ export const content = {
     arrived: {
       en: "The day is finally here — let the celebrations begin!",
       hi: "शुभ दिन आ गया — आइए उत्सव आरंभ करें!",
+    },
+  },
+
+  celebrationCover: {
+    eyebrow: {
+      en: "Painted in sunshine",
+      hi: "धूप में सजी यादें",
+    },
+    title: {
+      en: "Before forever begins",
+      hi: "हमेशा के बंधन से पहले",
+    },
+    body: {
+      en: "Turmeric on our cheeks, henna on our hands, and every favorite person gathered close.",
+      hi: "गालों पर हल्दी, हाथों में मेहंदी, और हर अज़ीज़ अपना करीब।",
+    },
+    cta: {
+      en: "Swipe through our celebrations below",
+      hi: "नीचे हमारे उत्सवों की झलक देखें",
+    },
+    imageAlt: {
+      en: "Diliksha and Arpit on a grand staircase in black-and-white portrait",
+      hi: "भव्य सीढ़ियों पर दिलिक्षा और अर्पित का श्याम-श्वेत चित्र",
     },
   },
 
@@ -392,7 +428,7 @@ export const content = {
       hi: "हमारी उत्सव संध्या के लिए कुछ प्रेरणा।",
     },
     arrivalNote: {
-      en: "Kindly arrive 30 minutes before the baraat procession.",
+      en: "Kindly follow the theme",
       hi: "कृपया बारात से ३० मिनट पूर्व पधारें।",
     },
   },
@@ -476,11 +512,11 @@ export const content = {
 
   closing: {
     eyebrow: {
-      en: "Until then, with all our love",
+      en: "Until we meet, with all our love",
       hi: "तब तक, ढेर सारे स्नेह सहित",
     },
     scratchPrompt: {
-      en: "Scratch to reveal",
+      en: "Scratch to reveal our hashtag",
       hi: "देखने के लिए स्क्रैच करें",
     },
     revealAction: {
@@ -488,15 +524,15 @@ export const content = {
       hi: "चित्र देखें",
     },
     revealedCaption: {
-      en: "See you in Jaipur",
-      hi: "जयपुर में मिलते हैं",
+      en: "#ArpitKiDilKiIksha",
+      hi: "#अर्पितकिदिलकिइक्षा",
     },
     subtitle: {
-      en: "We would be happy to share this day together.",
-      hi: "आपकी स्नेहिल उपस्थिति से यह पावन दिन पूर्ण होगा।",
+      en: "We can't wait to celebrate with you!",
+      hi: "हम आपके साथ उत्सव करने के लिए उत्साही हैं",
     },
     credit: {
-      en: "Crafted for Diliksha & Arpit · Jaipur",
+      en: "Diliksha & Arpit · Jaipur",
       hi: "दिलिक्षा एवं अर्पित · जयपुर",
     },
     backToTop: {

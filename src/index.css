@@ -261,7 +261,7 @@ a {
 }
 
 /* ==========================================================================
-   Opening Double-Door Satin Bow & Wax-Seal Gate
+   Opening Full-Screen Symmetric Ivory Blind-Embossed Rose Envelope Gate
    ========================================================================== */
 
 .gate {
@@ -270,10 +270,8 @@ a {
   z-index: 60;
   display: flex;
   justify-content: center;
-  background: rgba(42, 12, 17, 0.92);
-  transition:
-    opacity 0.48s var(--ease-editorial) 0.62s,
-    visibility 0.48s ease 0.62s;
+  background: #dfd4c5;
+  transition: opacity 0.48s var(--ease-editorial) 0.78s, visibility 0.48s ease 0.78s;
 }
 
 .gate.is-closing {
@@ -282,282 +280,415 @@ a {
   pointer-events: none;
 }
 
-.gate__card {
+.ivory-gate {
   position: relative;
   width: 100%;
-  max-width: var(--stage-max);
+  max-width: 480px;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
-  display: flex;
-  perspective: 1200px;
-}
-
-.gate__door {
-  position: relative;
-  width: 50%;
-  height: 100%;
-  padding: 16px 8px;
-  background: radial-gradient(
-    circle at 50% 35%,
-    #fffdf8 0%,
-    #f5ece0 65%,
-    #e7d7c2 100%
-  );
-  box-shadow: inset 0 0 42px rgba(147, 104, 36, 0.12);
-  transition:
-    transform 0.92s cubic-bezier(0.65, 0, 0.22, 1) 0.16s,
-    opacity 0.45s ease 0.65s;
-}
-
-.gate__door--left {
-  transform-origin: left center;
-  border-right: 1px solid rgba(147, 104, 36, 0.28);
-}
-
-.gate__door--right {
-  transform-origin: right center;
-  border-left: 1px solid rgba(147, 104, 36, 0.28);
-}
-
-.gate.is-closing .gate__door--left {
-  transform: translateX(-102%) rotateY(-18deg);
-}
-
-.gate.is-closing .gate__door--right {
-  transform: translateX(102%) rotateY(18deg);
-}
-
-.gate__panel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 14px;
-  border: 1.5px solid rgba(200, 155, 75, 0.45);
+  perspective: 1400px;
+  background: #eee6da;
   box-shadow:
-    inset 0 0 0 6px rgba(255, 253, 249, 0.68),
-    inset 0 0 0 7.5px rgba(93, 31, 40, 0.14);
-  display: grid;
-  place-items: center;
+    0 0 0 1px rgba(184, 145, 78, 0.3),
+    0 0 88px rgba(56, 36, 20, 0.24);
 }
 
-.gate__lace-edge {
-  position: absolute;
-  top: 22px;
-  bottom: 24%;
-  width: 14px;
-  background-image: radial-gradient(
-    circle at center,
-    rgba(200, 155, 75, 0.55) 2.5px,
-    transparent 3px
-  );
-  background-size: 14px 20px;
-  opacity: 0.72;
+@media (max-width: 500px) {
+  .ivory-gate {
+    max-width: 100%;
+    box-shadow: none;
+  }
 }
 
-.gate__door--left .gate__lace-edge {
-  right: 8px;
-}
-
-.gate__door--right .gate__lace-edge {
-  left: 8px;
-}
-
-.gate__initial {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(3rem, 11vw, 4.2rem);
-  color: rgba(93, 31, 40, 0.14);
-  transform: translateY(-120px);
-  user-select: none;
-}
-
-.gate__ribbon-wrap {
+.ivory-gate__foil {
   position: absolute;
   inset: 0;
-  z-index: 4;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-.gate__ribbon-band {
+.ivory-gate__frame {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 28px;
-  background: linear-gradient(180deg, #8b2e3d 0%, #5d1f28 50%, #3d1118 100%);
-  border-top: 1px solid rgba(235, 210, 155, 0.5);
-  border-bottom: 1px solid rgba(235, 210, 155, 0.5);
-  box-shadow: 0 8px 22px rgba(42, 12, 17, 0.3);
-  transition:
-    transform 0.52s var(--ease-editorial),
-    opacity 0.38s ease;
+  inset: clamp(10px, 2.8vw, 14px);
+  z-index: 4;
+  border-radius: 10px;
+  border: 1px solid rgba(184, 145, 78, 0.42);
+  box-shadow:
+    inset 0 0 0 4px transparent,
+    inset 0 0 0 5px rgba(184, 145, 78, 0.2);
+  pointer-events: none;
+  transition: opacity 0.24s ease;
 }
 
-.gate.is-closing .gate__ribbon-band {
-  transform: translateY(-50%) scaleY(0.1);
+.gate.is-closing .ivory-gate__frame,
+.gate.is-closing .ivory-gate__side-shade {
   opacity: 0;
 }
 
-.bow-seal {
-  position: relative;
-  width: 248px;
-  height: 168px;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  pointer-events: auto;
-  transition:
-    transform 0.35s var(--ease-editorial),
-    opacity 0.36s ease 0.12s;
+.ivory-gate__corner {
+  position: absolute;
+  width: clamp(36px, 10vw, 44px);
+  height: clamp(36px, 10vw, 44px);
+  opacity: 0.94;
 }
 
-.bow-seal:focus {
-  outline: none;
+.ivory-gate__corner--tl {
+  top: -1px;
+  left: -1px;
 }
 
-.bow-seal:focus-visible .wax-seal {
-  box-shadow:
-    0 0 0 4px rgba(200, 155, 75, 0.45),
-    0 10px 24px rgba(24, 5, 8, 0.45),
-    inset 0 2px 5px rgba(255, 250, 232, 0.75),
-    inset 0 -4px 8px rgba(82, 52, 12, 0.45);
+.ivory-gate__corner--tr {
+  top: -1px;
+  right: -1px;
+  transform: scaleX(-1);
 }
 
-.bow-seal:hover {
+.ivory-gate__corner--bl {
+  bottom: -1px;
+  left: -1px;
+  transform: scaleY(-1);
+}
+
+.ivory-gate__corner--br {
+  bottom: -1px;
+  right: -1px;
+  transform: scale(-1, -1);
+}
+
+/* Full-bleed side flaps with silky blind-embossed garden roses */
+.ivory-gate__sides {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      148deg,
+      rgba(255, 252, 246, 0.24) 0%,
+      transparent 46%,
+      rgba(148, 120, 92, 0.06) 100%
+    ),
+    url("/art/ivory-roses.jpg") center / cover no-repeat;
+  filter: brightness(1.035) contrast(0.9) saturate(0.84);
+  transition: opacity 0.45s ease 0.52s, transform 0.85s var(--ease-editorial) 0.14s;
+}
+
+/* Subtle symmetric side-flap depth gradients for realistic 4-flap lighting */
+.ivory-gate__side-shade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.ivory-gate__side-shade--left {
+  left: 0;
+  background: linear-gradient(90deg, rgba(132, 104, 78, 0.12) 0%, transparent 100%);
+}
+
+.ivory-gate__side-shade--right {
+  right: 0;
+  background: linear-gradient(-90deg, rgba(132, 104, 78, 0.14) 0%, transparent 100%);
+}
+
+.gate.is-closing .ivory-gate__sides {
+  opacity: 0.15;
   transform: scale(1.04);
 }
 
-.bow-seal:active {
-  transform: scale(0.97);
-}
-
-.gate.is-closing .bow-seal {
-  transform: scale(1.12);
-  opacity: 0;
-}
-
-.bow-seal__bow {
+/* Lower diamond flap */
+.ivory-gate__bottom-wrap {
   position: absolute;
-  inset: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 59%;
+  z-index: 2;
+  filter:
+    drop-shadow(0 -1.5px 2.5px rgba(72, 52, 34, 0.12))
+    drop-shadow(0 -7px 14px rgba(72, 52, 34, 0.075));
+  transition: transform 0.88s cubic-bezier(0.65, 0, 0.22, 1) 0.16s, opacity 0.42s ease 0.66s;
+  pointer-events: none;
+}
+
+.gate.is-closing .ivory-gate__bottom-wrap {
+  transform: translateY(102%);
+  opacity: 0.15;
+}
+
+.ivory-gate__bottom-flap {
+  position: relative;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 12px 24px rgba(42, 12, 17, 0.36));
+  clip-path: polygon(0 38%, 50% 0, 100% 38%, 100% 100%, 0 100%);
+  background: linear-gradient(176deg, #f6f0e7 0%, #eee6da 52%, #e6dcd0 100%);
 }
 
-.bow-loop,
-.bow-tail {
-  transform-origin: 130px 80px;
-  transition: transform 0.45s var(--ease-editorial);
+.ivory-gate__bottom-roses {
+  position: absolute;
+  inset: 0;
+  background: url("/art/ivory-roses.jpg") center bottom / cover no-repeat;
+  filter: brightness(1.04) contrast(0.86) saturate(0.8);
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 64% at 50% 98%,
+    black 0%,
+    rgba(0, 0, 0, 0.68) 46%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 64% at 50% 98%,
+    black 0%,
+    rgba(0, 0, 0, 0.68) 46%,
+    transparent 82%
+  );
 }
 
-.gate.is-closing .bow-loop--left {
-  transform: translateX(-18px) rotate(-14deg);
-}
-.gate.is-closing .bow-loop--right {
-  transform: translateX(18px) rotate(14deg);
-}
-.gate.is-closing .bow-tail--left {
-  transform: translate(-16px, 24px) rotate(12deg);
-}
-.gate.is-closing .bow-tail--right {
-  transform: translate(16px, 24px) rotate(-12deg);
+/* Top triangular V-flap — apex meets cleanly behind the wax mohar at 43% */
+.ivory-gate__top-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 43.5%;
+  z-index: 3;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  filter:
+    drop-shadow(0 1.5px 2.5px rgba(72, 52, 34, 0.16))
+    drop-shadow(2px 8px 14px rgba(72, 52, 34, 0.11));
+  transition: transform 0.82s cubic-bezier(0.55, 0.04, 0.22, 1) 0.14s, opacity 0.4s ease 0.64s;
+  pointer-events: none;
 }
 
-.wax-seal {
-  position: relative;
-  z-index: 2;
-  width: 74px;
-  height: 74px;
+.gate.is-closing .ivory-gate__top-wrap {
+  transform: rotateX(176deg);
+  opacity: 0.15;
+}
+
+.ivory-gate__top-flap {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background:
+    linear-gradient(
+      162deg,
+      rgba(255, 253, 249, 0.34) 0%,
+      rgba(255, 252, 246, 0.1) 52%,
+      rgba(156, 130, 104, 0.07) 100%
+    ),
+    url("/art/ivory-flap.jpg") center top / cover no-repeat;
+  filter: brightness(1.03) contrast(0.9) saturate(0.84);
+}
+
+/* Top flap blessing + "tap to reveal" — balanced inside upper V-flap */
+.ivory-gate__top-copy {
+  position: absolute;
+  top: clamp(32px, 5.5dvh, 62px);
+  bottom: calc(57% + clamp(76px, 9.5dvh, 90px));
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  color: #6b533e;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.ivory-gate__shri-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ivory-gate__rule {
+  width: clamp(16px, 5vw, 24px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 128, 66, 0.72), transparent);
+}
+
+.ivory-gate__shri {
+  margin: 0;
+  font-family: "Tiro Devanagari Hindi", var(--font-display);
+  font-size: clamp(0.88rem, 3.6vw, 1.08rem);
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  color: #6b4522;
+  white-space: nowrap;
+}
+
+.ivory-gate__tap {
+  margin: auto 0 2px;
+  font-family: var(--font-serif);
+  font-size: clamp(0.84rem, 3.4vw, 0.94rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: #5c4430;
+}
+
+.ivory-gate__motif {
+  color: #8b6a48;
+  opacity: 0.88;
+}
+
+/* Hyperrealistic glossy oxblood-burgundy organic wax mohar */
+.oxblood-seal {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  width: clamp(128px, 34vw, 148px);
+  height: clamp(128px, 34vw, 148px);
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
   display: grid;
   place-items: center;
-  background: radial-gradient(
-    circle at 32% 28%,
-    #f7e4b9 0%,
-    #c89b4b 56%,
-    #8e6320 100%
-  );
-  border: 2px solid rgba(255, 247, 226, 0.78);
-  box-shadow:
-    0 10px 24px rgba(24, 5, 8, 0.45),
-    inset 0 2px 5px rgba(255, 250, 232, 0.75),
-    inset 0 -4px 8px rgba(82, 52, 12, 0.45);
-  animation: sealPulse 2.6s ease-in-out infinite;
+  filter:
+    drop-shadow(0 2.5px 3.5px rgba(34, 8, 8, 0.42))
+    drop-shadow(2px 10px 16px rgba(48, 14, 12, 0.28));
+  transition: transform 0.28s var(--ease-editorial), opacity 0.26s ease;
 }
 
-.wax-seal__ring {
+.oxblood-seal__halo {
   position: absolute;
-  inset: 7px;
+  inset: -6px;
   border-radius: 50%;
-  border: 1px dashed rgba(93, 31, 40, 0.42);
+  border: 1px dashed rgba(184, 145, 78, 0.56);
+  pointer-events: none;
+  animation: moharOrbit 30s linear infinite;
 }
 
-.wax-seal__inner {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.4rem;
-  font-weight: 500;
-  color: var(--maroon-deep);
-  letter-spacing: 0.02em;
-  text-shadow: 0 1px 0 rgba(255, 248, 228, 0.65);
+@keyframes moharOrbit {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-@keyframes sealPulse {
+.oxblood-seal:focus {
+  outline: none;
+}
+
+.oxblood-seal:focus-visible .oxblood-seal__svg {
+  filter: drop-shadow(0 0 10px rgba(130, 58, 48, 0.55));
+}
+
+.oxblood-seal:hover {
+  transform: translate(-50%, -50%) scale(1.045);
+}
+
+.oxblood-seal:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.oxblood-seal__svg {
+  width: 100%;
+  height: 100%;
+  animation: moharBreath 3s ease-in-out infinite;
+}
+
+@keyframes moharBreath {
   0%,
   100% {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.05);
+    transform: scale(1.028);
   }
 }
 
-.gate__overlay-copy {
+.gate.is-closing .oxblood-seal,
+.gate.is-closing .ivory-gate__top-copy,
+.gate.is-closing .ivory-gate__bottom-copy {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate.is-closing .oxblood-seal {
+  transform: translate(-50%, -58%) scale(0.86);
+}
+
+/* Bottom flap typography — perfectly balanced inside the wide lower flap */
+.ivory-gate__bottom-copy {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 10%;
+  top: calc(43% + clamp(78px, 10dvh, 92px));
+  bottom: max(26px, env(safe-area-inset-bottom, 26px), 4.5dvh);
+  left: 0;
+  right: 0;
   z-index: 5;
+  padding: 0 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  gap: clamp(4px, 0.9dvh, 8px);
+  transition: opacity 0.24s ease;
+}
+
+.ivory-gate__shubh {
+  margin: 0;
+  font-family: "Tiro Devanagari Hindi", var(--font-display);
+  font-size: clamp(1.95rem, 8.6vw, 2.7rem);
+  line-height: 1.16;
+  background: linear-gradient(180deg, #6e4621 0%, #4f2c12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.02em;
+  filter: drop-shadow(0 1px 0 rgba(255, 252, 246, 0.8));
+}
+
+.ivory-gate__couple {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.38rem, 5.8vw, 1.82rem);
+  line-height: 1.18;
+  color: #5d1f28;
+  letter-spacing: 0.02em;
+}
+
+.ivory-gate__pill {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: clamp(8px, 1.3dvh, 11px) clamp(18px, 5vw, 24px);
   border-radius: 999px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 253, 248, 0.92) 40%,
-    rgba(255, 253, 248, 0) 100%
-  );
-  pointer-events: none;
-  transition: opacity 0.28s ease;
+  border: 1px solid rgba(184, 145, 78, 0.48);
+  background: rgba(255, 252, 247, 0.88);
+  backdrop-filter: blur(8px);
+  color: #5d1f28;
+  font-size: clamp(0.78rem, 3.2vw, 0.84rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 22px rgba(72, 48, 28, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.22s var(--ease-editorial), background 0.22s ease, border-color 0.22s ease;
 }
 
-.gate.is-closing .gate__overlay-copy {
-  opacity: 0;
+.ivory-gate__pill:hover {
+  background: rgba(255, 253, 249, 0.94);
+  transform: translateY(-1px);
 }
 
-.gate__blessing {
-  margin: 0;
-  font-size: 1rem;
-  color: var(--maroon);
-  letter-spacing: 0.1em;
-}
-
-.gate__prompt {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  letter-spacing: 0.03em;
-  color: var(--ink-soft);
-  max-width: 240px;
+.ivory-gate__pill:active {
+  transform: scale(0.97);
 }
 
 /* ==========================================================================
@@ -1575,6 +1706,237 @@ a {
 }
 
 /* ==========================================================================
+   Section 3.8: Full-Width Editorial Cover Banner
+   ========================================================================== */
+
+.celebration-cover {
+  position: relative;
+  width: 100%;
+  min-height: clamp(540px, 86dvh, 780px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: #2b0d12;
+}
+
+.celebration-cover__backdrop {
+  display: none;
+}
+
+.celebration-cover__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  pointer-events: none;
+}
+
+.closing-scratch__image {
+  object-position: center 28%;
+}
+
+@media (min-width: 900px) {
+  .celebration-cover {
+    min-height: clamp(680px, 92dvh, 880px);
+  }
+
+  .celebration-cover__backdrop {
+    display: block;
+    position: absolute;
+    inset: -32px;
+    background: url("/art/closing1.jpg") center 22% / cover no-repeat;
+    filter: blur(28px) saturate(0.85) brightness(0.62);
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+
+  .celebration-cover__image {
+    inset: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    min-width: min(100%, 760px);
+    height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      black 14%,
+      black 86%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      black 14%,
+      black 86%,
+      transparent 100%
+    );
+  }
+
+  .celebration-cover__scrim {
+    background: linear-gradient(
+      to bottom,
+      rgba(36, 10, 14, 0.24) 0%,
+      rgba(36, 10, 14, 0.04) 22%,
+      rgba(36, 10, 14, 0.04) 52%,
+      rgba(46, 14, 19, 0.5) 70%,
+      rgba(36, 10, 15, 0.86) 86%,
+      rgba(28, 7, 11, 0.96) 100%
+    );
+  }
+
+  .celebration-cover__content {
+    padding-bottom: 34px;
+  }
+}
+
+.celebration-cover__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(36, 10, 14, 0.28) 0%,
+    rgba(36, 10, 14, 0.04) 22%,
+    rgba(36, 10, 14, 0.06) 46%,
+    rgba(46, 14, 19, 0.48) 64%,
+    rgba(36, 10, 15, 0.84) 84%,
+    rgba(28, 7, 11, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.celebration-cover__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  padding: 40px 26px 46px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--ivory);
+}
+
+.celebration-cover__eyebrow {
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 210, 155, 0.45);
+  background: rgba(43, 12, 17, 0.42);
+  backdrop-filter: blur(6px);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.celebration-cover__title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.35rem, 8.5vw, 3.4rem);
+  line-height: 1.04;
+  color: var(--ivory-pure);
+  text-shadow: 0 4px 24px rgba(18, 4, 6, 0.48);
+}
+
+.celebration-cover__body {
+  margin: 0;
+  max-width: 390px;
+  font-size: clamp(0.92rem, 2.8vw, 1.02rem);
+  line-height: 1.6;
+  color: rgba(250, 244, 234, 0.92);
+  text-shadow: 0 2px 12px rgba(18, 4, 6, 0.45);
+  text-wrap: balance;
+}
+
+.celebration-cover__rule {
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 6px 0 4px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  opacity: 0.75;
+}
+
+.celebration-cover__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  transition: transform 0.25s var(--ease-editorial), color 0.2s ease;
+}
+
+.celebration-cover__cta:hover {
+  color: var(--ivory-pure);
+  transform: translateY(2px);
+}
+
+.celebration-cover__cta svg {
+  animation: bobDown 1.9s ease-in-out infinite;
+}
+
+.celebration-cover__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.72s var(--ease-editorial);
+}
+
+.celebration-cover.is-scratching .celebration-cover__canvas {
+  cursor: grabbing;
+}
+
+.celebration-cover.is-clear .celebration-cover__canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.celebration-cover__reveal-btn {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  border: 1px solid rgba(93, 31, 40, 0.32);
+  background: rgba(255, 253, 249, 0.88);
+  color: var(--maroon);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(67, 20, 27, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.celebration-cover__reveal-btn:hover {
+  background: var(--ivory-pure);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+/* ==========================================================================
    Section 4: Schedule of the Celebrations (Alternating Vertical Timeline)
    ========================================================================== */
 
@@ -2524,6 +2886,52 @@ a {
   font-size: 0.8rem;
   color: var(--ink-soft);
   border-top: 1px solid rgba(93, 31, 40, 0.14);
+}
+
+.closing-full {
+  background: #1c070b;
+}
+
+.closing-scratch__backdrop {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .closing-scratch__backdrop {
+    display: block;
+    position: absolute;
+    inset: -32px;
+    background: url("/art/coverBig.jpg") center 34% / cover no-repeat;
+    filter: blur(28px) saturate(0.95) brightness(0.72);
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+}
+
+.closing-full__couple {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.05;
+  color: var(--gold-light);
+}
+
+.closing-full__date {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: rgba(250, 244, 234, 0.86);
+}
+
+.site-footer--dark {
+  max-width: 100%;
+  margin: 0;
+  padding: 18px max(22px, calc(50% - var(--stage-max) / 2 + 22px)) 28px;
+  background: #1c070b;
+  color: rgba(250, 244, 234, 0.78);
+  border-top: 1px solid rgba(235, 210, 155, 0.18);
 }
 
 .back-to-top {

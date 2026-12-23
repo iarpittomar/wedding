@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { weddingAudio } from "./audio";
+import { CelebrationCover } from "./components/CelebrationCover";
 import { ClosingSection } from "./components/ClosingSection";
 import { CountdownSection } from "./components/CountdownSection";
 import { DressCodeSection } from "./components/DressCodeSection";
@@ -46,11 +47,11 @@ export default function App() {
     window.setTimeout(() => {
       setStripDispensed(true);
       headingRef.current?.focus({ preventScroll: true });
-    }, 360);
+    }, 480);
 
     window.setTimeout(() => {
       setGateMounted(false);
-    }, 1180);
+    }, 1260);
   }
 
   function handleToggleMusic() {
@@ -78,6 +79,7 @@ export default function App() {
         <WelcomeLetter lang={lang} />
         <SaveTheDate lang={lang} />
         <CountdownSection lang={lang} />
+        {/* <CelebrationCover lang={lang} /> */}
         <ScheduleSection lang={lang} />
         <LocationSection lang={lang} />
         <DressCodeSection lang={lang} />
