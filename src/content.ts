@@ -45,8 +45,8 @@ export const content = {
   },
 
   families: {
-    en: "With the blessings of Arti & Santosh Jaiswal (Lucknow) and Nutan & Vijendra Singh Tomar (Jaipur)",
-    hi: "आरती एवं संतोष जायसवाल (लखनऊ) तथा नूतन एवं विजेंद्र सिंह तोमर (जयपुर) के स्नेहपूर्ण आशीर्वाद सहित",
+    en: "WITH THE BLESSINGS OF OUR FAMILIES",
+    hi: "हमारे परिवार के स्नेहपूर्ण आशीर्वाद सहित",
   },
 
   date: {
@@ -58,7 +58,7 @@ export const content = {
       hi: "१४ फरवरी २०२७",
     },
     fullUpper: {
-      en: "FEBRUARY 14, 2027",
+      en: "FEBRUARY, 2027",
       hi: "१४ फरवरी २०२७",
     },
     calendarFooter: {
@@ -67,7 +67,7 @@ export const content = {
     },
     year: 2027,
     monthIndex: 1, // 0-indexed: February
-    dayNumber: 14,
+    dayNumber: [13, 14],
   },
 
   venue: {
@@ -106,15 +106,19 @@ export const content = {
   gate: {
     blessing: "शुभ विवाह",
     prompt: {
-      en: "Press the heart to open the invitation",
-      hi: "निमंत्रण खोलने के लिए हृदय को स्पर्श करें",
+      en: "Untie the bow to open the invitation",
+      hi: "निमंत्रण खोलने के लिए रिबन खोलें",
     },
   },
 
   hero: {
     lead: {
-      en: "We are getting married",
-      hi: "हम परिणय सूत्र में बंधने जा रहे हैं",
+      en: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। ",
+      hi: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।",
+    },
+    lead2: {
+      en: "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+      hi: "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
     },
     scrollDown: {
       en: "Scroll down",
@@ -127,17 +131,17 @@ export const content = {
     stripFrames: [
       {
         src: "/photos/strip-1.jpg",
-        fallbackSrc: "/art/booth-1.jpg",
+        fallbackSrc: "/art/booth-7.jpg",
         alt: "Diliksha and Arpit smiling together",
       },
       {
         src: "/photos/strip-2.jpg",
-        fallbackSrc: "/art/booth-2.jpg",
+        fallbackSrc: "/art/closing3.jpg",
         alt: "Diliksha and Arpit candid portrait",
       },
       {
         src: "/photos/strip-3.jpg",
-        fallbackSrc: "/art/booth-3.jpg",
+        fallbackSrc: "/art/booth-9.jpg",
         alt: "Diliksha and Arpit together",
       },
     ] satisfies PhotoStripFrame[],
@@ -171,6 +175,75 @@ export const content = {
       en: "Calendar",
       hi: "कैलेंडर",
     },
+    addToCalendar: {
+      en: "Add to calendar (.ics)",
+      hi: "कैलेंडर में जोड़ें (.ics)",
+    },
+    dayHeartAria: {
+      en: "Add 14 February 2027 to your calendar",
+      hi: "१४ फरवरी २०२७ कैलेंडर में जोड़ें",
+    },
+    calendarAdded: {
+      en: "Calendar invite downloaded",
+      hi: "कैलेंडर आमंत्रण डाउनलोड हो गया",
+    },
+    envelope: {
+      open: {
+        en: "Open the envelope",
+        hi: "लिफ़ाफ़ा खोलें",
+      },
+      close: {
+        en: "Close the envelope",
+        hi: "लिफ़ाफ़ा बंद करें",
+      },
+      hint: {
+        en: "Tap the wax seal to open our keepsake date card",
+        hi: "तिथि कार्ड देखने के लिए मोहर स्पर्श करें",
+      },
+      cardDay: "14",
+      cardMonth: {
+        en: "February 2027",
+        hi: "फरवरी २०२७",
+      },
+      cardMeta: {
+        en: "Sunday · Baraat 4:00 PM",
+        hi: "रविवार · बारात शाम ४:०० बजे",
+      },
+      cardVenue: {
+        en: "Caleum Athrava Palace · Jaipur",
+        hi: "कैलेम अथर्व पैलेस · जयपुर",
+      },
+    },
+  },
+
+  countdown: {
+    targetIso: "2027-02-14T14:00:00+05:30",
+    lead: {
+      en: "Counting every moment",
+      hi: "हर पल की प्रतीक्षा",
+    },
+    title: {
+      en: "Until the vows",
+      hi: "शुभ विवाह तक",
+    },
+    ariaLabel: {
+      en: "Countdown to Diliksha and Arpit's wedding ceremony",
+      hi: "दिलिक्षा और अर्पित के विवाह समारोह की उलटी गिनती",
+    },
+    units: {
+      days: { en: "Days", hi: "दिन" },
+      hours: { en: "Hours", hi: "घंटे" },
+      minutes: { en: "Mins", hi: "मिनट" },
+      seconds: { en: "Secs", hi: "सेकंड" },
+    },
+    meta: {
+      en: "14 February 2027 · 2:00 PM IST · Jaipur",
+      hi: "१४ फरवरी २०२७ · दोपहर २:०० बजे · जयपुर",
+    },
+    arrived: {
+      en: "The day is finally here — let the celebrations begin!",
+      hi: "शुभ दिन आ गया — आइए उत्सव आरंभ करें!",
+    },
   },
 
   program: {
@@ -183,9 +256,9 @@ export const content = {
         id: "haldi",
         icon: "haldi",
         time: { en: "13 Feb · 11 AM", hi: "13 फर · सुबह ११ बजे" },
-        title: { en: "Haldi", hi: "हल्दी" },
+        title: { en: "Mela de Amor", hi: "हल्दी" },
         detail: {
-          en: "Marigold petals & courtyard blessings",
+          en: "Blooming affair of colors, flowers and fun.",
           hi: "गेंदे के फूल और आँगन में मंगल आशीर्वाद",
         },
       },
@@ -193,40 +266,30 @@ export const content = {
         id: "sangeet",
         icon: "sangeet",
         time: { en: "13 Feb · 7 PM", hi: "१३ फर · शाम ७ बजे" },
-        title: { en: "Sangeet", hi: "संगीत संध्या" },
+        title: { en: "The Bollywood Affair", hi: "संगीत संध्या" },
         detail: {
-          en: "Music, family dances & lantern-lit revelry",
+          en: "Where every moment deserves a spotlight.",
           hi: "नृत्य, संगीत और दीपों के बीच उत्सव",
         },
       },
       {
         id: "mehndi",
         icon: "mehndi",
-        time: { en: "13 Feb · 5 PM", hi: "१२ फर · शाम ५ बजे" },
-        title: { en: "Chuda Ceremony", hi: "मेहंदी" },
+        time: { en: "14 Feb · 10 AM", hi: "१४ फर · सुबह १० बजे" },
+        title: { en: "Kalira & Co.", hi: "कलिरा उत्सव" },
         detail: {
-          en: "Henna artistry, folk songs & twilight tea",
-          hi: "मेहंदी की रस्म, लोकगीत और साँझ की चाय",
+          en: "Beauty of Chooda and blessings of Kalira.",
+          hi: "चूड़ा की सुंदरता और कलिरा के आशीर्वाद",
         },
       },
       {
         id: "vivah",
         icon: "vivah",
-        time: { en: "14 Feb · 4 PM", hi: "१४ फर · शाम ४ बजे" },
-        title: { en: "Baraat & Vivah", hi: "बारात एवं विवाह" },
+        time: { en: "14 Feb · 2 PM", hi: "१४ फर · दोपहर २ बजे" },
+        title: { en: "The Valentine Vows", hi: "बारात एवं विवाह" },
         detail: {
-          en: "Royal procession & sacred pheras at dusk",
-          hi: "शाही बारात और गोधूलि वेला में सात फेरे",
-        },
-      },
-      {
-        id: "reception",
-        icon: "reception",
-        time: { en: "14 Feb · 8 PM", hi: "१४ फर · रात ८ बजे" },
-        title: { en: "Reception", hi: "स्वागत समारोह" },
-        detail: {
-          en: "Grand dinner & dancing under the stars",
-          hi: "तारों के नीचे शाही भोज और उत्सव",
+          en: "A love story sealed with sacred vows.",
+          hi: "शाही बारात और सात फेरे",
         },
       },
     ] satisfies ScheduleItem[],
@@ -243,6 +306,14 @@ export const content = {
   dressCode: {
     lead: { en: "What to wear", hi: "परिधान" },
     title: { en: "Dress code", hi: "वेशभूषा" },
+    switchHint: {
+      en: "Toggle a ceremony below to explore its palette & attire",
+      hi: "रंग और परिधान देखने के लिए किसी भी समारोह का बटन चालू करें",
+    },
+    emptyHint: {
+      en: "Turn on a ceremony switch above to view outfit inspiration.",
+      hi: "परिधान सुझाव देखने के लिए ऊपर कोई भी समारोह चुनें।",
+    },
     style: {
       en: "Jaipur Royal · Heritage Festive",
       hi: "जयपुर शाही · पारंपरिक परिधान",
@@ -250,6 +321,79 @@ export const content = {
     body: {
       en: "Sherwani, bandhgala, or tailored formal suit for gentlemen. Saree, lehenga, or evening gown for ladies. Embrace our palette of royal maroon, rose blush, and warm antique gold.",
       hi: "सज्जनों के लिए शेरवानी, बंदगला या फॉर्मल सूट। देवियों के लिए साड़ी, लहंगा या एलिगेंट गाउन। शाही मैरून, गुलाबी और सुनहरे रंगों के साथ उत्सव में चार चाँद लगाएँ।",
+    },
+    themes: [
+      {
+        id: "haldi" as const,
+        label: { en: "Haldi", hi: "हल्दी" },
+        eventTag: {
+          en: "13 Feb · 11 AM · Mela de Amor",
+          hi: "१३ फर · सुबह ११ बजे · हल्दी",
+        },
+        style: {
+          en: "Shades of sunshine",
+          hi: "धूप के रंगों के साथ उत्सव",
+        },
+        body: {
+          en: "Bring the mela to life with shades of Yellow, Orange, and Pink. Think playful outfits that bring the carnival sprit to life.",
+          hi: "पीला, नारंगी और गुलाबी रंगों के साथ हल्दी को जीवंत बनाएं। उत्सव के रंग बिखेरने के लिए जीवंत कुर्ते, हल्के लिनेन सेट या फूलों वाली साड़ी और लहंगे सोचें।",
+        },
+        palette: [
+          { hex: "#f08030", label: { en: "Orange", hi: "नारंगी" } },
+          { hex: "#f5cb42", label: { en: "Yellow", hi: "पीला" } },
+          { hex: "#ea7f9e", label: { en: "Pink", hi: "गुलाबी" } },
+        ],
+      },
+      {
+        id: "sangeet" as const,
+        label: { en: "Sangeet", hi: "संगीत" },
+        eventTag: {
+          en: "13 Feb · 7 PM · The Bollywood Affair",
+          hi: "१३ फर · शाम ७ बजे · संगीत संध्या",
+        },
+        style: {
+          en: "Blingy Night",
+          hi: "झिलमिल रात का उत्सव",
+        },
+        body: {
+          en: "Bring your bollywood star energy! Think Sequins, Metallic, and Shimmery outfits. Time to shine on the dance floor!",
+          hi: "बॉलीवुड स्टार ऊर्जा लें! सीक्विन, मिरर-वर्क और शिमरी कुर्ते सोचें। डांस फ्लोर पर चमक लाएं!",
+        },
+        palette: [
+          { hex: "#e8c87a", label: { en: "Shimmery", hi: "शिमरी" } },
+          { hex: "#1d2230", label: { en: "Metallic", hi: "मेटलिक" } },
+          { hex: "#cfd4df", label: { en: "Sequins", hi: "सीक्विन्स" } },
+        ],
+      },
+      {
+        id: "vivah" as const,
+        label: { en: "Fere / Vivah", hi: "फेरे / विवाह" },
+        eventTag: {
+          en: "14 Feb · 2 PM · The Valentine Vows",
+          hi: "१४ फर · दोपहर २ बजे · विवाह",
+        },
+        style: {
+          en: "Touch of royalty",
+          hi: "रॉयल्टी का स्पर्श",
+        },
+        body: {
+          en: "Dress in timeless shades of Off-white, Beige, and Soft Sage Green. Think graceful Indian silhouettes and a hint of royal charm for a celebration of love.",
+          hi: "ऑफ-व्हाइट, बेज और सॉफ्ट सेज ग्रीन रंगों के साथ उत्सव में चार चाँद लगाएँ। उत्सव में प्राचीन शाही आकार और रॉयल्टी चार्ज के साथ उत्सव में चार चाँद लगाएँ।",
+        },
+        palette: [
+          { hex: "#F5F2E9", label: { en: "Off White", hi: "ऑफ व्हाइट" } },
+          { hex: "#DCCBB5", label: { en: "Beige", hi: "बेज" } },
+          { hex: "#B7C5AD", label: { en: "Sage Green", hi: "सेज ग्रीन" } },
+        ],
+      },
+    ],
+    inspiration: {
+      en: "A little inspiration for our evening together.",
+      hi: "हमारी उत्सव संध्या के लिए कुछ प्रेरणा।",
+    },
+    arrivalNote: {
+      en: "Kindly arrive 30 minutes before the baraat procession.",
+      hi: "कृपया बारात से ३० मिनट पूर्व पधारें।",
     },
   },
 
@@ -331,6 +475,22 @@ export const content = {
   },
 
   closing: {
+    eyebrow: {
+      en: "Until then, with all our love",
+      hi: "तब तक, ढेर सारे स्नेह सहित",
+    },
+    scratchPrompt: {
+      en: "Scratch to reveal",
+      hi: "देखने के लिए स्क्रैच करें",
+    },
+    revealAction: {
+      en: "Reveal keepsake",
+      hi: "चित्र देखें",
+    },
+    revealedCaption: {
+      en: "See you in Jaipur",
+      hi: "जयपुर में मिलते हैं",
+    },
     subtitle: {
       en: "We would be happy to share this day together.",
       hi: "आपकी स्नेहिल उपस्थिति से यह पावन दिन पूर्ण होगा।",

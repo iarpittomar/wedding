@@ -22,49 +22,122 @@ export function OpeningGate({ lang, onOpen }: OpeningGateProps) {
       aria-modal="true"
       aria-label={content.couple.display[lang]}
     >
-      <div className="gate__stage">
-        <p className="gate__blessing" lang="hi">
-          {content.gate.blessing}
-        </p>
-
-        <div className="gate__booth">
-          <div className="gate__booth-inner">
-            <div className="gate__monogram">
-              {content.couple.monogram[0]} &amp; {content.couple.monogram[1]}
-            </div>
-            <div className="gate__slot" aria-hidden="true" />
-            <button
-              type="button"
-              className="heart-seal"
-              onClick={handlePress}
-              aria-label={content.gate.prompt[lang]}
-              autoFocus
-            >
-              <span className="heart-seal__lace" aria-hidden="true" />
-              <svg
-                className="heart-seal__pulse"
-                viewBox="0 0 64 60"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M32 54C32 54 6 38 6 20C6 11.7 12.6 5.5 20.5 5.5C25.4 5.5 29.6 8 32 11.8C34.4 8 38.6 5.5 43.5 5.5C51.4 5.5 58 11.7 58 20C58 38 32 54 32 54Z"
-                  fill="#7c212e"
-                  stroke="#ebd29b"
-                  strokeWidth="2.2"
-                />
-                <path
-                  d="M32 48C32 48 11 34.5 11 20C11 14.5 15.2 10.5 20.5 10.5C24.5 10.5 28.2 13 30.2 16.5L32 19.6L33.8 16.5C35.8 13 39.5 10.5 43.5 10.5C48.8 10.5 53 14.5 53 20C53 34.5 32 48 32 48Z"
-                  stroke="rgba(250, 244, 234, 0.35)"
-                  strokeWidth="1"
-                  strokeDasharray="2 3"
-                />
-              </svg>
-            </button>
+      <div className="gate__card">
+        {/* Double doors with lace trim and paneled molding */}
+        <div className="gate__door gate__door--left" aria-hidden="true">
+          <div className="gate__panel">
+            <span className="gate__lace-edge" />
+            <span className="gate__initial">{content.couple.monogram[0]}</span>
           </div>
         </div>
 
-        <p className="gate__prompt">{content.gate.prompt[lang]}</p>
+        <div className="gate__door gate__door--right" aria-hidden="true">
+          <div className="gate__panel">
+            <span className="gate__lace-edge" />
+            <span className="gate__initial">{content.couple.monogram[1]}</span>
+          </div>
+        </div>
+
+        {/* Center horizontal satin ribbon & sculpted bow */}
+        <div className="gate__ribbon-wrap">
+          <span className="gate__ribbon-band" aria-hidden="true" />
+
+          <button
+            type="button"
+            className="bow-seal"
+            onClick={handlePress}
+            aria-label={content.gate.prompt[lang]}
+            autoFocus
+          >
+            {/* Sculpted burgundy satin bow behind wax seal */}
+            <svg
+              className="bow-seal__bow"
+              viewBox="0 0 260 170"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="ribbonShade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#8f3241" />
+                  <stop offset="48%" stopColor="#5d1f28" />
+                  <stop offset="100%" stopColor="#3c1118" />
+                </linearGradient>
+                <linearGradient id="ribbonHighlight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#a74352" />
+                  <stop offset="55%" stopColor="#6a222d" />
+                  <stop offset="100%" stopColor="#43141b" />
+                </linearGradient>
+              </defs>
+
+              {/* Left flowing tail */}
+              <path
+                className="bow-tail bow-tail--left"
+                d="M124 84 C104 108 78 134 52 158 L72 152 L82 164 C102 138 118 114 132 88 Z"
+                fill="url(#ribbonShade)"
+                stroke="#ebd29b"
+                strokeWidth="0.9"
+                strokeOpacity="0.4"
+              />
+              {/* Right flowing tail */}
+              <path
+                className="bow-tail bow-tail--right"
+                d="M136 84 C156 108 182 134 208 158 L188 152 L178 164 C158 138 142 114 128 88 Z"
+                fill="url(#ribbonShade)"
+                stroke="#ebd29b"
+                strokeWidth="0.9"
+                strokeOpacity="0.4"
+              />
+
+              {/* Left satin loop */}
+              <path
+                className="bow-loop bow-loop--left"
+                d="M128 74 C98 28 32 18 22 58 C12 96 64 114 126 84 Z"
+                fill="url(#ribbonHighlight)"
+                stroke="#ebd29b"
+                strokeWidth="1.2"
+                strokeOpacity="0.55"
+              />
+              <path
+                d="M116 76 C88 46 46 44 40 62 C36 78 72 88 114 78"
+                stroke="rgba(255, 240, 214, 0.25)"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+
+              {/* Right satin loop */}
+              <path
+                className="bow-loop bow-loop--right"
+                d="M132 74 C162 28 228 18 238 58 C248 96 196 114 134 84 Z"
+                fill="url(#ribbonHighlight)"
+                stroke="#ebd29b"
+                strokeWidth="1.2"
+                strokeOpacity="0.55"
+              />
+              <path
+                d="M144 76 C172 46 214 44 220 62 C224 78 188 88 146 78"
+                stroke="rgba(255, 240, 214, 0.25)"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Champagne gold embossed wax seal */}
+            <span className="wax-seal">
+              <span className="wax-seal__ring" aria-hidden="true" />
+              <span className="wax-seal__inner">
+                {content.couple.monogram[0]}&amp;{content.couple.monogram[1]}
+              </span>
+            </span>
+          </button>
+        </div>
+
+        {/* Blessing & prompt overlay */}
+        <div className="gate__overlay-copy">
+          <p className="gate__blessing" lang="hi">
+            {content.gate.blessing}
+          </p>
+          <p className="gate__prompt">{content.gate.prompt[lang]}</p>
+        </div>
       </div>
     </div>
   );

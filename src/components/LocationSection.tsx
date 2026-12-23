@@ -18,7 +18,7 @@ export function LocationSection({ lang }: { lang: Lang }) {
         <div className="palace-arch">
           <div className="palace-arch__inner">
             <img
-              src="/art/palace.jpg"
+              src="/art/venue.PNG"
               alt={content.venue.name[lang]}
               loading="lazy"
             />
@@ -30,7 +30,13 @@ export function LocationSection({ lang }: { lang: Lang }) {
           className="btn btn--blush"
           onClick={() => setMapOpen(true)}
         >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
             <path
               d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"
               stroke="currentColor"
@@ -59,7 +65,14 @@ export function LocationSection({ lang }: { lang: Lang }) {
             <rect x="22" y="20" width="96" height="58" rx="6" fill="#e5dccf" />
             <ellipse cx="268" cy="48" rx="36" ry="22" fill="#dfe4d7" />
             <rect x="24" y="106" width="84" height="92" rx="6" fill="#e5dccf" />
-            <rect x="196" y="146" width="120" height="54" rx="6" fill="#e5dccf" />
+            <rect
+              x="196"
+              y="146"
+              width="120"
+              height="54"
+              rx="6"
+              fill="#e5dccf"
+            />
             {/* Arterial roads */}
             <path
               d="M0 92 Q 160 76 340 94"

@@ -13,11 +13,15 @@ export function HeroBooth({ lang, dispensed, headingRef }: HeroBoothProps) {
   return (
     <section id="top" className="screen screen--maroon hero">
       <div className="stage">
-        <p className="lead">{content.hero.lead[lang]}</p>
+        <p className="lead">
+          {content.hero.lead[lang]}
+          <br />
+          {content.hero.lead2[lang]}
+        </p>
+        <p className="hero__families">{content.families[lang]}</p>
         <h1 ref={headingRef} tabIndex={-1} className="hero__title">
           {content.couple.display[lang]}
         </h1>
-        <p className="hero__families">{content.families[lang]}</p>
 
         <div className="photobooth">
           <div className="photobooth__housing">
@@ -25,7 +29,8 @@ export function HeroBooth({ lang, dispensed, headingRef }: HeroBoothProps) {
               <div className="photobooth__crest">
                 <span>✦</span>
                 <span>
-                  {content.couple.monogram[0]} &amp; {content.couple.monogram[1]}
+                  {content.couple.monogram[0]} &amp;{" "}
+                  {content.couple.monogram[1]}
                 </span>
                 <span>✦</span>
               </div>
@@ -34,7 +39,9 @@ export function HeroBooth({ lang, dispensed, headingRef }: HeroBoothProps) {
           </div>
 
           <div className="photobooth__chute">
-            <div className={dispensed ? "photo-strip is-dispensed" : "photo-strip"}>
+            <div
+              className={dispensed ? "photo-strip is-dispensed" : "photo-strip"}
+            >
               {content.hero.stripFrames.map((frame, index) => {
                 const src = fallbacks[index] ? frame.fallbackSrc : frame.src;
                 return (
@@ -52,14 +59,19 @@ export function HeroBooth({ lang, dispensed, headingRef }: HeroBoothProps) {
                   </div>
                 );
               })}
-              <p className="photo-strip__stamp">{content.date.stripStamp}</p>
             </div>
           </div>
         </div>
 
         <a className="scroll-cue" href="#letter">
           <span>{content.hero.scrollDown[lang]}</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
             <path
               d="M12 5v14M5 12l7 7 7-7"
               stroke="currentColor"

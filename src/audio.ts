@@ -243,6 +243,28 @@ class AmbientAudioController {
       osc.stop(t + 1.05);
     });
   }
+
+  public playSoftChime() {
+    const ctx = this.ensureContext();
+    const master = this.masterGain;
+    if (!ctx || !master) return;
+
+    const base = ctx.currentTime + 0.02;
+    [523.25, 659.25].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t = base + idx * 0.11;
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.09, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(t);
+      osc.stop(t + 1.05);
+    });
+  }
 }
 
 export const weddingAudio = new AmbientAudioController();

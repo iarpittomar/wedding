@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { weddingAudio } from "./audio";
 import { ClosingSection } from "./components/ClosingSection";
+import { CountdownSection } from "./components/CountdownSection";
 import { DressCodeSection } from "./components/DressCodeSection";
 import { HeroBooth } from "./components/HeroBooth";
 import { LocationSection } from "./components/LocationSection";
@@ -11,12 +12,11 @@ import { ScheduleSection } from "./components/ScheduleSection";
 import { SiteHeader } from "./components/SiteHeader";
 import { WelcomeLetter } from "./components/WelcomeLetter";
 import { type Lang } from "./content";
-import { hasOpenedInvitation, rememberOpened } from "./invitationSession";
 
 export default function App() {
-  const [opened, setOpened] = useState(() => hasOpenedInvitation());
-  const [gateMounted, setGateMounted] = useState(() => !hasOpenedInvitation());
-  const [stripDispensed, setStripDispensed] = useState(() => hasOpenedInvitation());
+  const [opened, setOpened] = useState(false);
+  const [gateMounted, setGateMounted] = useState(true);
+  const [stripDispensed, setStripDispensed] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
   const [musicPlaying, setMusicPlaying] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -37,7 +37,6 @@ export default function App() {
   }, []);
 
   function handleOpenGate() {
-    rememberOpened();
     window.scrollTo(0, 0);
     setOpened(true);
     weddingAudio.playOpenChime();
@@ -47,11 +46,11 @@ export default function App() {
     window.setTimeout(() => {
       setStripDispensed(true);
       headingRef.current?.focus({ preventScroll: true });
-    }, 180);
+    }, 360);
 
     window.setTimeout(() => {
       setGateMounted(false);
-    }, 780);
+    }, 1180);
   }
 
   function handleToggleMusic() {
@@ -78,6 +77,7 @@ export default function App() {
         />
         <WelcomeLetter lang={lang} />
         <SaveTheDate lang={lang} />
+        <CountdownSection lang={lang} />
         <ScheduleSection lang={lang} />
         <LocationSection lang={lang} />
         <DressCodeSection lang={lang} />

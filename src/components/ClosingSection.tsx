@@ -1,4 +1,6 @@
 import { content, type Lang } from "../content";
+import { LineBowDivider } from "./ornaments";
+import { ScratchReveal } from "./ScratchReveal";
 
 export function ClosingSection({ lang }: { lang: Lang }) {
   return (
@@ -15,19 +17,22 @@ export function ClosingSection({ lang }: { lang: Lang }) {
         </div>
 
         <div className="closing__inner">
+          <p className="lead closing__eyebrow">
+            {content.closing.eyebrow[lang]}
+          </p>
+
+          <ScratchReveal
+            imageSrc="/art/closing1.jpg"
+            imageAlt="Ornate Rajasthani floral archway with white swans fountain"
+            prompt={content.closing.scratchPrompt[lang]}
+            revealLabel={content.closing.revealAction[lang]}
+            revealedCaption={content.closing.revealedCaption[lang]}
+          />
+
           <h2 className="heading-serif">{content.couple.display[lang]}</h2>
           <p className="closing__subtitle">{content.closing.subtitle[lang]}</p>
-          <div className="diamond-divider" aria-hidden="true">
-            <span />
-          </div>
+          <LineBowDivider tone="dark" />
           <p className="closing__date">{content.date.fullUpper[lang]}</p>
-
-          <img
-            className="closing__art"
-            src="/art/closing.jpg"
-            alt="Ornate Rajasthani floral archway with white swans fountain"
-            loading="lazy"
-          />
         </div>
 
         <footer className="site-footer">

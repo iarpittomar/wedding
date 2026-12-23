@@ -1,26 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { weddingAudio } from "../audio";
+import { downloadWeddingCalendarIcs } from "../calendar";
 import { content, type Lang } from "../content";
 import { BottomSheet } from "./BottomSheet";
+import { LineBowDivider } from "./ornaments";
 
 const REEL_SYMBOLS = ["14", "FEB", "27", "♥", "02", "2027", "✦"];
 
 export function SaveTheDate({ lang }: { lang: Lang }) {
   const [spun, setSpun] = useState(false);
-  const [spinningReels, setSpinningReels] = useState<[boolean, boolean, boolean]>([
-    false,
-    false,
-    false,
-  ]);
+  const [spinningReels, setSpinningReels] = useState<
+    [boolean, boolean, boolean]
+  >([false, false, false]);
   const [leverPulled, setLeverPulled] = useState(false);
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
+  const [icsSaved, setIcsSaved] = useState(false);
   const timersRef = useRef<number[]>([]);
+  const icsTimerRef = useRef<number | null>(null);
 
   const isSpinning = spinningReels[0] || spinningReels[1] || spinningReels[2];
 
   useEffect(() => {
     return () => {
       timersRef.current.forEach((id) => window.clearTimeout(id));
+      if (icsTimerRef.current !== null)
+        window.clearTimeout(icsTimerRef.current);
     };
   }, []);
 
@@ -43,8 +48,26 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
     );
   }
 
+  function handleToggleEnvelope() {
+    setEnvelopeOpen((prev) => {
+      const next = !prev;
+      if (next) weddingAudio.playSoftChime();
+      return next;
+    });
+  }
+
+  function handleDownloadIcs() {
+    downloadWeddingCalendarIcs();
+    setIcsSaved(true);
+    if (icsTimerRef.current !== null) window.clearTimeout(icsTimerRef.current);
+    icsTimerRef.current = window.setTimeout(() => setIcsSaved(false), 3200);
+  }
+
   // February 2027 starts on Monday (ISO M-S grid: 0 leading blanks!)
-  const calendarDays = useMemo(() => Array.from({ length: 28 }, (_, i) => i + 1), []);
+  const calendarDays = useMemo(
+    () => Array.from({ length: 28 }, (_, i) => i + 1),
+    [],
+  );
   const weekdays = ["M", "T", "W", "T", "F", "S", "S"];
 
   return (
@@ -56,7 +79,11 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
           <span />
         </div>
 
-        <div className={leverPulled ? "slot-machine-wrap is-pulled" : "slot-machine-wrap"}>
+        <div
+          className={
+            leverPulled ? "slot-machine-wrap is-pulled" : "slot-machine-wrap"
+          }
+        >
           <button
             type="button"
             className={isSpinning ? "slot-machine is-spinning" : "slot-machine"}
@@ -83,11 +110,15 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
                     <div key={target} className="slot-reel">
                       <div
                         className={
-                          spinning ? "slot-reel__strip is-blur" : "slot-reel__strip"
+                          spinning
+                            ? "slot-reel__strip is-blur"
+                            : "slot-reel__strip"
                         }
                       >
                         {spinning ? (
-                          <span>{REEL_SYMBOLS[(idx + 2) % REEL_SYMBOLS.length]}</span>
+                          <span>
+                            {REEL_SYMBOLS[(idx + 2) % REEL_SYMBOLS.length]}
+                          </span>
                         ) : spun ? (
                           <span>{target}</span>
                         ) : (
@@ -112,15 +143,76 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
         </div>
 
         <p className="slot-hint">
-          {spun && !isSpinning ? content.date.fullUpper[lang] : content.saveDate.spinHint[lang]}
+          {spun && !isSpinning
+            ? content.date.fullUpper[lang]
+            : content.saveDate.spinHint[lang]}
         </p>
+
+        <LineBowDivider tone="dark" />
+
+        {/* Interactive scalloped lace envelope keepsake card */}
+        {/* <div className={envelopeOpen ? "lace-env is-open" : "lace-env"}>
+          <button
+            type="button"
+            className="lace-env__button"
+            aria-expanded={envelopeOpen}
+            aria-label={
+              envelopeOpen
+                ? content.saveDate.envelope.close[lang]
+                : content.saveDate.envelope.open[lang]
+            }
+            onClick={handleToggleEnvelope}
+          >
+            <span className="lace-env__back" aria-hidden="true" />
+
+            <span className="lace-env__card" aria-hidden={!envelopeOpen}>
+              <span className="lace-env__card-day">
+                {content.saveDate.envelope.cardDay}
+              </span>
+              <span className="lace-env__card-month">
+                {content.saveDate.envelope.cardMonth[lang]}
+              </span>
+              <span className="lace-env__card-rule" aria-hidden="true" />
+              <span className="lace-env__card-meta">
+                {content.saveDate.envelope.cardMeta[lang]}
+              </span>
+              <span className="lace-env__card-venue">
+                {content.saveDate.envelope.cardVenue[lang]}
+              </span>
+            </span>
+
+            <span className="lace-env__front" aria-hidden="true">
+              <span className="lace-env__front-lace" />
+            </span>
+
+            <span className="lace-env__flap" aria-hidden="true">
+              <span className="lace-env__flap-face" />
+            </span>
+
+            <span className="lace-env__seal" aria-hidden="true">
+              {content.couple.monogram[0]}&amp;{content.couple.monogram[1]}
+            </span>
+          </button>
+
+          <p className="lace-env__hint">
+            {envelopeOpen
+              ? content.saveDate.envelope.close[lang]
+              : content.saveDate.envelope.hint[lang]}
+          </p>
+        </div> */}
 
         <button
           type="button"
           className="btn btn--maroon"
           onClick={() => setCalendarOpen(true)}
         >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
             <rect
               x="3"
               y="5"
@@ -130,7 +222,12 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
               stroke="currentColor"
               strokeWidth="1.7"
             />
-            <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            <path
+              d="M3 10h18M8 3v4M16 3v4"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
           </svg>
           <span>{content.saveDate.calendarButton[lang]}</span>
         </button>
@@ -148,27 +245,64 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
             </div>
           ))}
           {calendarDays.map((day) => {
-            const isWedding = day === content.date.dayNumber;
-            return (
-              <div
-                key={day}
-                className={
-                  isWedding
-                    ? "calendar-grid__day calendar-grid__day--wedding"
-                    : "calendar-grid__day"
-                }
-              >
-                {isWedding ? (
+            const isWedding = content.date.dayNumber.some(
+              (dayNumber) => dayNumber === day,
+            );
+            if (isWedding) {
+              return (
+                <button
+                  key={day}
+                  type="button"
+                  className="calendar-grid__day calendar-grid__day--wedding"
+                  aria-label={content.saveDate.dayHeartAria[lang]}
+                  title={content.saveDate.dayHeartAria[lang]}
+                  onClick={handleDownloadIcs}
+                >
                   <svg viewBox="0 0 32 30" fill="#5d1f28" aria-hidden="true">
                     <path d="M16 27.6C16 27.6 3.5 19.6 3.5 10.6C3.5 6.4 6.8 3.2 10.8 3.2C13.2 3.2 15.1 4.4 16 6.2C16.9 4.4 18.8 3.2 21.2 3.2C25.2 3.2 28.5 6.4 28.5 10.6C28.5 19.6 16 27.6 16 27.6Z" />
                   </svg>
-                ) : null}
+                  <span>{day}</span>
+                </button>
+              );
+            }
+            return (
+              <div key={day} className="calendar-grid__day">
                 <span>{day}</span>
               </div>
             );
           })}
         </div>
         <p className="sheet__footer">{content.date.calendarFooter[lang]}</p>
+        <div className="sheet__bow-wrap">
+          <LineBowDivider tone="dark" />
+        </div>
+        <button
+          type="button"
+          className="btn btn--maroon btn--full"
+          onClick={handleDownloadIcs}
+        >
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>{content.saveDate.addToCalendar[lang]}</span>
+        </button>
+        {icsSaved ? (
+          <p className="sheet__saved" role="status">
+            {content.saveDate.calendarAdded[lang]}
+          </p>
+        ) : null}
       </BottomSheet>
     </section>
   );
