@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { weddingAudio } from "./audio";
-import { CelebrationCover } from "./components/CelebrationCover";
+// import { CelebrationCover } from "./components/CelebrationCover";
 import { ClosingSection } from "./components/ClosingSection";
 import { CountdownSection } from "./components/CountdownSection";
 import { DressCodeSection } from "./components/DressCodeSection";
