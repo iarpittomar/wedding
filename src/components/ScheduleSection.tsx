@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { content, type Lang, type ScheduleItem } from "../content";
 import { useInView } from "../useInView";
-import { CornerRosettes, RibbonBowMarker, ScheduleIcon } from "./ornaments";
+import { CornerRosettes, RibbonBowMarker } from "./ornaments";
 
 function TimelineRow({
   item,

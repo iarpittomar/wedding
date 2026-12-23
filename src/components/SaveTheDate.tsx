@@ -13,7 +13,7 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
     [boolean, boolean, boolean]
   >([false, false, false]);
   const [leverPulled, setLeverPulled] = useState(false);
-  const [envelopeOpen, setEnvelopeOpen] = useState(false);
+  // const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [icsSaved, setIcsSaved] = useState(false);
   const timersRef = useRef<number[]>([]);
@@ -48,13 +48,13 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
     );
   }
 
-  function handleToggleEnvelope() {
-    setEnvelopeOpen((prev) => {
-      const next = !prev;
-      if (next) weddingAudio.playSoftChime();
-      return next;
-    });
-  }
+  // function handleToggleEnvelope() {
+  //   setEnvelopeOpen((prev) => {
+  //     const next = !prev;
+  //     if (next) weddingAudio.playSoftChime();
+  //     return next;
+  //   });
+  // }
 
   function handleDownloadIcs() {
     downloadWeddingCalendarIcs();

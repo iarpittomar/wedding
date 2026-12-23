@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { content, type Lang } from "../content";
-import { HeartIcon } from "./ornaments";
+// import { HeartIcon } from "./ornaments";
 
 type SiteHeaderProps = {
   lang: Lang;
