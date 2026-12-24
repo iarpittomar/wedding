@@ -2,7 +2,7 @@ import { content } from "./content";
 
 /**
  * Audio controller supporting a custom MP3/audio file at content.audio.customTrackSrc
- * (default: /audio/wedding-song.mp3) with smooth fade-in/looping, plus a graceful
+ * (default: /audio/wedding-song.m4a) with smooth fade-in/looping, plus a graceful
  * synthesized chime fallback if no audio file has been added yet.
  */
 class AmbientAudioController {
@@ -45,7 +45,7 @@ class AmbientAudioController {
 
     const audio = new Audio(content.audio.customTrackSrc);
     audio.loop = true;
-    audio.preload = "auto";
+    audio.preload = "none";
     audio.volume = 0;
     audio.addEventListener("error", () => {
       this.customTrackFailed = true;

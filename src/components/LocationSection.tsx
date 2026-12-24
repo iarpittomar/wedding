@@ -18,7 +18,7 @@ export function LocationSection({ lang }: { lang: Lang }) {
         <div className="palace-arch">
           <div className="palace-arch__inner">
             <img
-              src="/art/venue.PNG"
+              src="/art/venue.jpg"
               alt={content.venue.name[lang]}
               loading="lazy"
             />

@@ -99,8 +99,8 @@ export const content = {
   },
 
   audio: {
-    /** Drop your MP3 file at public/audio/wedding-song.mp3 (or change this path). */
-    customTrackSrc: "/audio/wedding-song.mp3",
+    /** Drop your audio file at public/audio/wedding-song.m4a (or change this path). */
+    customTrackSrc: "/audio/wedding-song.m4a",
     volume: 0.45,
   },
 
