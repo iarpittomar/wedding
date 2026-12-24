@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { content, type Lang } from "../content";
-import { CornerRosettes, DressCodeCoupleSketch, LineBowDivider } from "./ornaments";
+import {
+  CornerRosettes,
+  DressCodeCoupleSketch,
+  LineBowDivider,
+} from "./ornaments";
 
 type DressThemeId = (typeof content.dressCode.themes)[number]["id"];
 
@@ -41,7 +45,10 @@ export function DressCodeSection({ lang }: { lang: Lang }) {
                 }
                 onClick={() => toggleTheme(theme.id)}
               >
-                <span className={`swatch swatch--${theme.id}`} aria-hidden="true">
+                <span
+                  className={`swatch swatch--${theme.id}`}
+                  aria-hidden="true"
+                >
                   <svg
                     className="swatch__check"
                     viewBox="0 0 20 20"
@@ -67,7 +74,7 @@ export function DressCodeSection({ lang }: { lang: Lang }) {
           })}
         </div>
 
-        <LineBowDivider tone="dark" />
+        {/* <LineBowDivider tone="dark" /> */}
 
         {/* Dynamic themed content cards expanding smoothly downwards */}
         <div className="dress-panels">
@@ -86,22 +93,27 @@ export function DressCodeSection({ lang }: { lang: Lang }) {
               >
                 <div className="dress-panel__inner">
                   <article className="dress-card">
-                    <span className="dress-card__tag">{theme.eventTag[lang]}</span>
-                    <h3 className="dress-card__style">{theme.style[lang]}</h3>
-                    <p className="dress-card__body">{theme.body[lang]}</p>
-
+                    <span className="dress-card__tag">
+                      {theme.eventTag[lang]}
+                    </span>
                     <div className="dress-card__palette">
                       {theme.palette.map((chip) => (
-                        <span key={chip.hex} className="palette-chip">
-                          <span
+                        <span
+                          key={chip.hex}
+                          className="palette-chip"
+                          style={{ background: chip.hex }}
+                        >
+                          {/* <span
                             className="palette-chip__dot"
                             style={{ background: chip.hex }}
                             aria-hidden="true"
-                          />
+                          /> */}
                           <span>{chip.label[lang]}</span>
                         </span>
                       ))}
                     </div>
+                    {/* <h3 className="dress-card__style">{theme.style[lang]}</h3> */}
+                    <p className="dress-card__body">{theme.body[lang]}</p>
                   </article>
                 </div>
               </div>
@@ -109,14 +121,20 @@ export function DressCodeSection({ lang }: { lang: Lang }) {
           })}
 
           {activeId === null ? (
-            <p className="dress-panels__empty">{content.dressCode.emptyHint[lang]}</p>
+            <p className="dress-panels__empty">
+              {content.dressCode.emptyHint[lang]}
+            </p>
           ) : null}
         </div>
 
         <DressCodeCoupleSketch theme={activeId} />
 
-        <p className="dress-code__caption">{content.dressCode.inspiration[lang]}</p>
-        <p className="dress-code__arrival">{content.dressCode.arrivalNote[lang]}</p>
+        <p className="dress-code__caption">
+          {content.dressCode.inspiration[lang]}
+        </p>
+        <p className="dress-code__arrival">
+          {content.dressCode.arrivalNote[lang]}
+        </p>
       </div>
     </section>
   );

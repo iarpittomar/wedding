@@ -11,6 +11,7 @@ import { OpeningGate } from "./components/OpeningGate";
 import { RsvpSection } from "./components/RsvpSection";
 import { SaveTheDate } from "./components/SaveTheDate";
 import { ScheduleSection } from "./components/ScheduleSection";
+import { ScrollIndicator } from "./components/ScrollIndicator";
 import { SiteHeader } from "./components/SiteHeader";
 import { WelcomeLetter } from "./components/WelcomeLetter";
 import { type Lang } from "./content";
@@ -102,6 +103,8 @@ export default function App() {
         <RsvpSection lang={lang} />
         <ClosingSection lang={lang} />
       </main>
+
+      <ScrollIndicator lang={lang} active={opened} />
     </>
   );
 }

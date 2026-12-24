@@ -135,8 +135,8 @@ export const content = {
       hi: "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
     },
     scrollDown: {
-      en: "Scroll down",
-      hi: "नीचे स्क्रॉल करें",
+      en: "Scroll for more",
+      hi: "और देखने के लिए स्क्रॉल करें",
     },
     /**
      * Drop your real couple photos into public/photos/strip-1.jpg, strip-2.jpg, strip-3.jpg
@@ -459,9 +459,8 @@ export const content = {
           hi: "बॉलीवुड स्टार वाला अंदाज़ दिखाइए! सीक्विन, शिमर या चमकदार कपड़े पहनिए — आज की रात डांस फ्लोर पर छा जाना है।",
         },
         palette: [
-          { hex: "#e8c87a", label: { en: "Shimmery", hi: "शिमरी" } },
-          { hex: "#1d2230", label: { en: "Metallic", hi: "मेटैलिक" } },
-          { hex: "#cfd4df", label: { en: "Sequins", hi: "सीक्विन" } },
+          { hex: "#e8c87a", label: { en: "Shimmery", hi: "चमकदार" } },
+          { hex: "#cfd4df", label: { en: "Sequins", hi: "झिलमिलाता" } },
         ],
       },
       {
@@ -480,9 +479,9 @@ export const content = {
           hi: "ऑफ-व्हाइट, बेज या हल्के सेज ग्रीन रंग पहनिए। कुछ प्यारा पारंपरिक और एलिगेंट जो इस खास दिन को और खूबसूरत बना दे।",
         },
         palette: [
-          { hex: "#F5F2E9", label: { en: "Off White", hi: "ऑफ-व्हाइट" } },
-          { hex: "#DCCBB5", label: { en: "Beige", hi: "बेज" } },
-          { hex: "#B7C5AD", label: { en: "Sage Green", hi: "सेज ग्रीन" } },
+          { hex: "#F5F2E9", label: { en: "Off White", hi: "क्रीम" } },
+          { hex: "#DCCBB5", label: { en: "Beige", hi: "बादामी" } },
+          { hex: "#B7C5AD", label: { en: "Sage Green", hi: "पिस्ता" } },
         ],
       },
     ],
@@ -517,8 +516,8 @@ export const content = {
       hi: "आपका पूरा नाम",
     },
     namePlaceholder: {
-      en: "Anamya Jaiswal",
-      hi: "अनाम्या जायसवाल",
+      en: "Enter your name",
+      hi: "अपना नाम दर्ज करें",
     },
     attendingLabel: {
       en: "Will you be able to come?",

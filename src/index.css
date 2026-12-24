@@ -660,7 +660,8 @@ a {
 .ivory-gate__shubh {
   margin: -0.08em 0 -0.1em;
   padding: 0.14em 0.12em 0.22em;
-  font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", var(--font-display);
+  font-family:
+    "Tiro Devanagari Hindi", "Noto Serif Devanagari", var(--font-display);
   font-size: clamp(1.95rem, 8.6vw, 2.7rem);
   line-height: 1.48;
   background: linear-gradient(180deg, #6e4621 0%, #4f2c12 100%);
@@ -763,7 +764,7 @@ a {
   width: 100%;
   max-width: var(--stage-max);
   margin: 0 auto;
-  padding: 84px 22px 64px;
+  padding: 84px 22px 96px;
 }
 
 .lead {
@@ -924,7 +925,7 @@ a {
 
 .hero .stage {
   padding-top: 84px;
-  padding-bottom: 42px;
+  padding-bottom: 104px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1067,21 +1068,182 @@ a {
   font-weight: 500;
 }
 
-.scroll-cue {
-  margin-top: 14px;
+.scroll-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 37;
+  height: 132px;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.scroll-fade--on-dark {
+  background: linear-gradient(
+    to top,
+    rgba(67, 20, 27, 0.94) 0%,
+    rgba(67, 20, 27, 0.62) 42%,
+    rgba(67, 20, 27, 0) 100%
+  );
+}
+
+.scroll-fade--on-light {
+  background: linear-gradient(
+    to top,
+    rgba(250, 244, 234, 0.96) 0%,
+    rgba(250, 244, 234, 0.7) 44%,
+    rgba(250, 244, 234, 0) 100%
+  );
+}
+
+.scroll-fade.is-hidden {
+  opacity: 0;
+}
+
+.scroll-fab {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 38;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  text-decoration: none;
-  color: rgba(250, 244, 234, 0.85);
-  font-size: 0.82rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  transition:
+    transform 0.36s var(--ease-editorial),
+    opacity 0.28s ease;
 }
 
-.scroll-cue svg {
-  animation: bobDown 1.8s ease-in-out infinite;
+.scroll-fab__badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(235, 210, 155, 0.72);
+  background: rgba(67, 20, 27, 0.9);
+  color: var(--gold-light);
+  box-shadow:
+    0 10px 24px rgba(17, 4, 6, 0.38),
+    0 0 0 6px rgba(235, 210, 155, 0.12);
+  animation: bobDown 1.7s ease-in-out infinite;
+}
+
+.scroll-fab--on-light {
+  color: var(--maroon);
+}
+
+.scroll-fab--on-light .scroll-fab__badge {
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--maroon);
+  border-color: rgba(93, 31, 40, 0.28);
+  box-shadow:
+    0 10px 22px rgba(67, 20, 27, 0.16),
+    0 0 0 6px rgba(93, 31, 40, 0.08);
+}
+
+.scroll-fab__label {
+  max-width: min(280px, calc(100vw - 36px));
+  padding: 3px 10px 4px;
+  border-radius: 999px;
+  background: rgba(67, 20, 27, 0.78);
+  color: var(--ivory);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: normal;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.scroll-fab--on-light .scroll-fab__label {
+  background: rgba(255, 253, 249, 0.9);
+  color: var(--maroon);
+}
+
+.scroll-fab:hover .scroll-fab__badge {
+  background: rgba(93, 31, 40, 0.96);
+}
+
+.scroll-fab--on-light:hover .scroll-fab__badge {
+  background: var(--ivory-pure);
+}
+
+.scroll-fab:active {
+  transform: translate(-50%, 1px) scale(0.96);
+}
+
+.scroll-fab:focus-visible {
+  outline: none;
+}
+
+.scroll-fab:focus-visible .scroll-fab__badge {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.scroll-fab--on-light:focus-visible .scroll-fab__badge {
+  outline-color: var(--maroon);
+}
+
+.scroll-fab.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+}
+
+.scroll-fab--emphasis .scroll-fab__badge {
+  animation:
+    bobDown 1.7s ease-in-out infinite,
+    scrollHalo 2.4s ease-in-out infinite;
+}
+
+.scroll-fab__icon {
+  flex-shrink: 0;
+}
+
+.scroll-fab__chev {
+  animation: chevFlow 1.6s ease-in-out infinite;
+}
+
+.scroll-fab__chev--bottom {
+  animation-delay: 0.22s;
+}
+
+@keyframes chevFlow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(-1px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+}
+
+@keyframes scrollHalo {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 24px rgba(17, 4, 6, 0.38),
+      0 0 0 0 rgba(235, 210, 155, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 10px 26px rgba(17, 4, 6, 0.42),
+      0 0 0 10px rgba(235, 210, 155, 0);
+  }
 }
 
 @keyframes bobDown {
@@ -1212,7 +1374,7 @@ a {
   align-items: center;
   text-align: center;
   padding-top: 76px;
-  padding-bottom: 76px;
+  padding-bottom: 104px;
 }
 
 .couple-lantern {
@@ -1870,7 +2032,7 @@ a {
   align-items: center;
   text-align: center;
   padding-top: 72px;
-  padding-bottom: 72px;
+  padding-bottom: 104px;
 }
 
 .countdown .bow-divider {
@@ -2208,7 +2370,7 @@ a {
 
 .program .stage {
   padding-top: 72px;
-  padding-bottom: 72px;
+  padding-bottom: 104px;
 }
 
 .program__timeline {
@@ -2452,7 +2614,7 @@ a {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-bottom: 44px;
+  padding-bottom: 96px;
 }
 
 .dress-code__hint {
@@ -2711,7 +2873,7 @@ a {
 }
 
 .dress-card__tag {
-  font-size: 0.68rem;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2767,14 +2929,17 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px 4px 6px;
+  padding: 16px 22px;
   border-radius: 999px;
-  background: rgba(255, 253, 249, 0.85);
   border: 1px solid rgba(93, 31, 40, 0.14);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--ink);
+}
+
+.palette-chip span {
+  font-size: 1rem;
 }
 
 .palette-chip__dot {
@@ -2869,7 +3034,7 @@ a {
   flex-direction: column;
   align-items: center;
   padding-top: 72px;
-  padding-bottom: 72px;
+  padding-bottom: 104px;
 }
 
 .rsvp__lead {
@@ -3507,7 +3672,7 @@ html[lang="hi"] .lead,
 html[lang="hi"] .couple-card__role,
 html[lang="hi"] .couple-card__tagline,
 html[lang="hi"] .hero__families,
-html[lang="hi"] .scroll-cue,
+html[lang="hi"] .scroll-fab,
 html[lang="hi"] .slot-hint,
 html[lang="hi"] .program__time,
 html[lang="hi"] .swatch-label,
@@ -3547,7 +3712,7 @@ html[lang="hi"] .program__time {
 }
 
 html[lang="hi"] .dress-card__tag {
-  font-size: 0.74rem;
+  font-size: 0.9rem;
 }
 
 html[lang="hi"] .palette-chip {
