@@ -4,11 +4,18 @@ import { createPortal } from "react-dom";
 type BottomSheetProps = {
   open: boolean;
   title: string;
+  closeLabel?: string;
   onClose: () => void;
   children: ReactNode;
 };
 
-export function BottomSheet({ open, title, onClose, children }: BottomSheetProps) {
+export function BottomSheet({
+  open,
+  title,
+  closeLabel = "Close dialog",
+  onClose,
+  children,
+}: BottomSheetProps) {
   useEffect(() => {
     if (!open) return;
     function onKeyDown(event: KeyboardEvent) {
@@ -32,7 +39,7 @@ export function BottomSheet({ open, title, onClose, children }: BottomSheetProps
         <button
           type="button"
           className="sheet__close"
-          aria-label="Close dialog"
+          aria-label={closeLabel}
           onClick={onClose}
         >
           ×

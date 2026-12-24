@@ -51,6 +51,7 @@ export function LocationSection({ lang }: { lang: Lang }) {
       <BottomSheet
         open={mapOpen}
         title={content.location.sheetTitle[lang]}
+        closeLabel={lang === "hi" ? "बंद करें" : "Close dialog"}
         onClose={() => setMapOpen(false)}
       >
         <div className="map-card">
@@ -110,11 +111,15 @@ export function LocationSection({ lang }: { lang: Lang }) {
                 y="138"
                 textAnchor="middle"
                 fill="#5d1f28"
-                fontFamily="Instrument Serif, Georgia, serif"
-                fontStyle="italic"
+                fontFamily={
+                  lang === "hi"
+                    ? "Tiro Devanagari Hindi, Noto Serif Devanagari, serif"
+                    : "Instrument Serif, Georgia, serif"
+                }
+                fontStyle={lang === "hi" ? "normal" : "italic"}
                 fontSize="14"
               >
-                Caleum Athrava Palace
+                {content.venue.name[lang]}
               </text>
             </a>
           </svg>

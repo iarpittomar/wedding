@@ -3,6 +3,7 @@ import { weddingAudio } from "./audio";
 // import { CelebrationCover } from "./components/CelebrationCover";
 import { ClosingSection } from "./components/ClosingSection";
 import { CountdownSection } from "./components/CountdownSection";
+import { CoupleSection } from "./components/CoupleSection";
 import { DressCodeSection } from "./components/DressCodeSection";
 import { HeroBooth } from "./components/HeroBooth";
 import { LocationSection } from "./components/LocationSection";
@@ -14,11 +15,25 @@ import { SiteHeader } from "./components/SiteHeader";
 import { WelcomeLetter } from "./components/WelcomeLetter";
 import { type Lang } from "./content";
 
+function getInitialLang(): Lang {
+  try {
+    const param = new URLSearchParams(window.location.search)
+      .get("lang")
+      ?.trim()
+      .toLowerCase();
+    if (param === "hi" || param === "hindi") return "hi";
+    if (param === "en" || param === "english") return "en";
+  } catch {
+    /* Fall back to English if URLSearchParams is unavailable. */
+  }
+  return "en";
+}
+
 export default function App() {
   const [opened, setOpened] = useState(false);
   const [gateMounted, setGateMounted] = useState(true);
   const [stripDispensed, setStripDispensed] = useState(false);
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>(getInitialLang);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -77,6 +92,7 @@ export default function App() {
           headingRef={headingRef}
         />
         <WelcomeLetter lang={lang} />
+        <CoupleSection lang={lang} />
         <SaveTheDate lang={lang} />
         <CountdownSection lang={lang} />
         {/* <CelebrationCover lang={lang} /> */}

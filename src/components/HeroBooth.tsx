@@ -28,9 +28,17 @@ export function HeroBooth({ lang, dispensed, headingRef }: HeroBoothProps) {
             <div className="photobooth__plate">
               <div className="photobooth__crest">
                 <span>✦</span>
-                <span>
+                {/* <span>
                   {content.couple.monogram[0]} &amp;{" "}
                   {content.couple.monogram[1]}
+                </span> */}
+                {/* <img
+                  src="/art/new-logo-white.png"
+                  alt={content.couple.display[lang]}
+                  className="photobooth__crest-img"
+                /> */}
+                <span>
+                  {lang === "hi" ? "शादी कर रहे हैं!" : "Are getting MARRIED!"}
                 </span>
                 <span>✦</span>
               </div>
@@ -47,6 +55,7 @@ export function HeroBooth({ lang, dispensed, headingRef }: HeroBoothProps) {
                 return (
                   <div key={frame.fallbackSrc} className="photo-strip__frame">
                     <img
+                      style={frame.style || {}}
                       src={src}
                       alt={frame.alt}
                       loading={index === 0 ? "eager" : "lazy"}

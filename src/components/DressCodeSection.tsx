@@ -5,7 +5,7 @@ import { CornerRosettes, DressCodeCoupleSketch, LineBowDivider } from "./ornamen
 type DressThemeId = (typeof content.dressCode.themes)[number]["id"];
 
 export function DressCodeSection({ lang }: { lang: Lang }) {
-  const [activeId, setActiveId] = useState<DressThemeId | null>("vivah");
+  const [activeId, setActiveId] = useState<DressThemeId | null>(null);
 
   function toggleTheme(id: DressThemeId) {
     setActiveId((prev) => (prev === id ? null : id));

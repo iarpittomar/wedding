@@ -80,9 +80,9 @@ export function SiteHeader({
       <a
         className="site-header__brand"
         href="#top"
-        aria-label="Diliksha & Arpit"
+        aria-label={content.couple.display[lang]}
       >
-        <img src="/art/logo.PNG" alt="Diliksha & Arpit" />
+        <img src="/art/new-logo.png" alt={content.couple.display[lang]} />
         {/* <HeartIcon className="brand-heart" />
         <span>{content.header.brand}</span> */}
       </a>

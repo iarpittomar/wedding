@@ -1,12 +1,25 @@
 import { useState, type FormEvent } from "react";
 import { content, type Lang, type Side } from "../content";
-import { loadRsvp, saveRsvp, type SavedRsvp } from "../guestStore";
+import {
+  createRsvpId,
+  loadRsvp,
+  saveRsvp,
+  type SavedRsvp,
+} from "../guestStore";
 import { CornerRosettes, RsvpMedallion } from "./ornaments";
 
 type RsvpErrors = {
   name?: string;
   attending?: string;
 };
+
+function getSheetEndpoint(): string {
+  const fromEnv = import.meta.env.VITE_RSVP_SHEET_URL;
+  if (typeof fromEnv === "string" && fromEnv.trim().length > 0) {
+    return fromEnv.trim();
+  }
+  return content.rsvp.sheetWebhookUrl.trim();
+}
 
 export function RsvpSection({ lang }: { lang: Lang }) {
   const [saved, setSaved] = useState<SavedRsvp | null>(() => loadRsvp());
@@ -17,6 +30,8 @@ export function RsvpSection({ lang }: { lang: Lang }) {
   const [guests, setGuests] = useState("1");
   const [note, setNote] = useState("");
   const [errors, setErrors] = useState<RsvpErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [syncWarning, setSyncWarning] = useState(false);
 
   function startEdit(reply: SavedRsvp) {
     setName(reply.name);
@@ -25,11 +40,14 @@ export function RsvpSection({ lang }: { lang: Lang }) {
     setGuests(String(Math.max(1, reply.guests)));
     setNote(reply.note);
     setErrors({});
+    setSyncWarning(false);
     setEditing(true);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
+
     const trimmed = name.trim();
     const nextErrors: RsvpErrors = {};
     if (!trimmed) {
@@ -38,7 +56,7 @@ export function RsvpSection({ lang }: { lang: Lang }) {
     }
     if (attending !== "yes" && attending !== "no") {
       nextErrors.attending =
-        lang === "en" ? "Please choose an option." : "कृपया एक विकल्प चुनें।";
+        lang === "en" ? "Please choose an option." : "कृपया एक ऑप्शन चुनें।";
     }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -46,15 +64,51 @@ export function RsvpSection({ lang }: { lang: Lang }) {
     const isYes = attending === "yes";
     const parsedGuests = Math.min(10, Math.max(1, Number(guests) || 1));
     const reply: SavedRsvp = {
+      id: saved?.id ?? createRsvpId(),
       name: trimmed,
       attending: isYes,
       side: isYes ? side : undefined,
       guests: isYes ? parsedGuests : 0,
       note: note.trim(),
     };
+
+    const endpoint = getSheetEndpoint();
+    setSubmitting(true);
+    setSyncWarning(false);
+
+    if (endpoint) {
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          // text/plain avoids CORS preflight requests on Google Apps Script Web Apps
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            id: reply.id,
+            timestamp: new Date().toISOString(),
+            name: reply.name,
+            attending: reply.attending ? "Yes" : "No",
+            side: reply.side
+              ? reply.side === "bride"
+                ? "Bride (Diliksha)"
+                : "Groom (Arpit)"
+              : "-",
+            guests: reply.guests,
+            note: reply.note,
+            language: lang,
+          }),
+        });
+        if (!response.ok) {
+          setSyncWarning(true);
+        }
+      } catch {
+        setSyncWarning(true);
+      }
+    }
+
     saveRsvp(reply);
     setSaved(reply);
     setEditing(false);
+    setSubmitting(false);
   }
 
   return (
@@ -80,12 +134,18 @@ export function RsvpSection({ lang }: { lang: Lang }) {
               </p>
               {saved.attending ? (
                 <p className="rsvp-confirm__copy">
-                  {saved.guests} {saved.guests === 1 ? "guest" : "guests"} ·{" "}
+                  {lang === "hi"
+                    ? `${saved.guests} लोग`
+                    : `${saved.guests} ${saved.guests === 1 ? "guest" : "guests"}`}{" "}
+                  ·{" "}
                   {content.rsvp.sides.find((s) => s.id === saved.side)?.label[lang]}
                 </p>
               ) : null}
               {saved.note ? (
                 <p className="rsvp-confirm__copy">“{saved.note}”</p>
+              ) : null}
+              {syncWarning ? (
+                <p className="field__error">{content.rsvp.syncError[lang]}</p>
               ) : null}
               <button
                 type="button"
@@ -107,12 +167,13 @@ export function RsvpSection({ lang }: { lang: Lang }) {
                   placeholder={content.rsvp.namePlaceholder[lang]}
                   maxLength={80}
                   autoComplete="name"
+                  disabled={submitting}
                   onChange={(e) => setName(e.target.value)}
                 />
                 {errors.name ? <p className="field__error">{errors.name}</p> : null}
               </div>
 
-              <fieldset className="field">
+              <fieldset className="field" disabled={submitting}>
                 <legend>{content.rsvp.attendingLabel[lang]}</legend>
                 <div className="radio-pills">
                   <label
@@ -152,7 +213,7 @@ export function RsvpSection({ lang }: { lang: Lang }) {
 
               {attending === "yes" ? (
                 <>
-                  <fieldset className="field">
+                  <fieldset className="field" disabled={submitting}>
                     <legend>{content.rsvp.sideLabel[lang]}</legend>
                     <div className="radio-pills">
                       {content.rsvp.sides.map((option) => (
@@ -185,6 +246,7 @@ export function RsvpSection({ lang }: { lang: Lang }) {
                       id="rsvp-guests"
                       className="pill-input"
                       value={guests}
+                      disabled={submitting}
                       onChange={(e) => setGuests(e.target.value)}
                     >
                       {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -205,13 +267,20 @@ export function RsvpSection({ lang }: { lang: Lang }) {
                   rows={3}
                   value={note}
                   maxLength={320}
+                  disabled={submitting}
                   placeholder={content.rsvp.messagePlaceholder[lang]}
                   onChange={(e) => setNote(e.target.value)}
                 />
               </div>
 
-              <button type="submit" className="btn btn--maroon btn--full">
-                {content.rsvp.submit[lang]}
+              <button
+                type="submit"
+                className="btn btn--maroon btn--full"
+                disabled={submitting}
+              >
+                {submitting
+                  ? content.rsvp.sending[lang]
+                  : content.rsvp.submit[lang]}
               </button>
             </form>
           )}

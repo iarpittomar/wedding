@@ -68,7 +68,10 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
     () => Array.from({ length: 28 }, (_, i) => i + 1),
     [],
   );
-  const weekdays = ["M", "T", "W", "T", "F", "S", "S"];
+  const weekdays =
+    lang === "hi"
+      ? ["सो", "मं", "बु", "गु", "शु", "श", "र"]
+      : ["M", "T", "W", "T", "F", "S", "S"];
 
   return (
     <section id="date" className="screen screen--blush save-date">
@@ -236,6 +239,7 @@ export function SaveTheDate({ lang }: { lang: Lang }) {
       <BottomSheet
         open={calendarOpen}
         title={content.date.fullUpper[lang]}
+        closeLabel={lang === "hi" ? "बंद करें" : "Close dialog"}
         onClose={() => setCalendarOpen(false)}
       >
         <div className="calendar-grid">

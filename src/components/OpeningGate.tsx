@@ -427,7 +427,7 @@ export function OpeningGate({ lang, onOpen }: OpeningGateProps) {
           <DiamondMotif />
           <p className="ivory-gate__couple">
             {lang === "hi"
-              ? `${content.couple.bride.hindi} एवं ${content.couple.groom.hindi}`
+              ? `${content.couple.bride.hindi} और ${content.couple.groom.hindi}`
               : content.couple.display.en}
           </p>
           <DiamondMotif />
@@ -451,7 +451,7 @@ export function OpeningGate({ lang, onOpen }: OpeningGateProps) {
             </svg>
             <span>
               {lang === "hi"
-                ? "आमंत्रण खोलने के लिए टैप करें"
+                ? "कार्ड खोलने के लिए टैप करें"
                 : "Tap to open invitation"}
             </span>
           </button>

@@ -3,6 +3,7 @@ import { type Side } from "./content";
 const RSVP_KEY = "wedding-rsvp-v2";
 
 export type SavedRsvp = {
+  id: string;
   name: string;
   attending: boolean;
   side?: Side;
@@ -10,10 +11,18 @@ export type SavedRsvp = {
   note: string;
 };
 
+export function createRsvpId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `rsvp-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 function isSavedRsvp(value: unknown): value is SavedRsvp {
   if (!value || typeof value !== "object") return false;
   const reply = value as Partial<SavedRsvp>;
   return (
+    (reply.id === undefined || typeof reply.id === "string") &&
     typeof reply.name === "string" &&
     reply.name.trim().length > 0 &&
     typeof reply.attending === "boolean" &&
@@ -30,7 +39,11 @@ export function loadRsvp(): SavedRsvp | null {
     const raw = localStorage.getItem(RSVP_KEY);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
-    return isSavedRsvp(parsed) ? parsed : null;
+    if (!isSavedRsvp(parsed)) return null;
+    return {
+      ...parsed,
+      id: parsed.id || createRsvpId(),
+    };
   } catch {
     return null;
   }
