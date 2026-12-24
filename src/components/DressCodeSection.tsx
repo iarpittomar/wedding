@@ -3,7 +3,7 @@ import { content, type Lang } from "../content";
 import {
   CornerRosettes,
   DressCodeCoupleSketch,
-  LineBowDivider,
+  // LineBowDivider,
 } from "./ornaments";
 
 type DressThemeId = (typeof content.dressCode.themes)[number]["id"];
